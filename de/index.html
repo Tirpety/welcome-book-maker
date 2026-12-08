@@ -68,7 +68,7 @@ a{color:var(--ui-link)}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:14px}
 .tcard{border:1px solid var(--ui-line);border-radius:14px;background:var(--ui-card);padding:12px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:block;width:100%;transition:border-color .15s,box-shadow .15s}
 .tcard:hover,.tcard:focus-visible{border-color:var(--ui-accent);box-shadow:0 6px 20px rgba(0,0,0,.1)}
-.tthumb{display:flex;gap:8px;justify-content:center;background:var(--ui-bg);border-radius:10px;padding:12px 8px;overflow:hidden;height:236px;pointer-events:none}
+.tthumb{display:flex;justify-content:center;align-items:flex-start;background:var(--ui-bg);border-radius:10px;padding:12px 8px;overflow:hidden;pointer-events:none}
 .tthumb .book{zoom:.24;display:flex;gap:30px;width:auto}
 .tthumb .page{margin:0!important;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .tcard h3{margin:10px 0 2px;font-size:16px}.tcard p{margin:0;font-size:13px;color:var(--ui-muted)}
@@ -228,6 +228,154 @@ body.guest .guest-nav{display:flex;position:sticky;top:0;z-index:5;overflow-x:au
 body.guest .guest-nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:7px 12px;border-radius:20px;background:var(--soft)}
 body.guest .guest-nav a.on{background:var(--accent);color:var(--bg)}
 body.guest{background:var(--gbg,#fff)}
+/* ===== Pro designs: each one has its own cover layout, headings, lists and page decoration ===== */
+.orn{display:none}
+.page .content,.cover .inner,.page .pfoot{position:relative;z-index:1}
+/* Nordic: quiet Scandinavian minimal, numbered sections, inset cover photo */
+.book.t-nordic{--body:"Helvetica Neue",Arial,sans-serif;counter-reset:sec}
+.t-nordic .page h1,.t-nordic .page h2,.t-nordic .page .h1{font-weight:300}
+.t-nordic .page h2{display:block;border-bottom:1px solid var(--ink);font-size:1.5em;padding-bottom:.45em;counter-increment:sec}
+.t-nordic .page h2::before{content:counter(sec,decimal-leading-zero);font-family:var(--body);font-size:.5em;font-weight:600;color:var(--accent);letter-spacing:.1em;margin-right:1.4em;vertical-align:.35em}
+.t-nordic .page h3{font-family:var(--body);font-size:.76em;text-transform:uppercase;letter-spacing:.22em;font-weight:600;color:var(--muted)}
+.t-nordic .box{background:transparent;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:0}
+.t-nordic ul.rules li{border-bottom-color:color-mix(in srgb,var(--ink) 12%,transparent)}
+.t-nordic ul.rules li::before{width:12px;height:1px;border-radius:0;top:1.3em;background:var(--ink)}
+.t-nordic ul.ticks li::before{content:"";width:6px;height:6px;border:1px solid var(--accent);top:.8em;left:4px}
+.t-nordic ol.steps li::before{border-width:1px;border-radius:0;border-color:var(--ink)}
+.t-nordic .pfoot{text-transform:uppercase;letter-spacing:.18em;font-size:.62em}
+.t-nordic .cover{text-align:left}
+.paged.t-nordic .cover .photo{margin:16mm 16mm 0;height:150mm}
+body.guest .t-nordic .cover .photo{margin:16px 16px 0}
+.t-nordic .cover .photo.empty{background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(138,109,75,.12) 22px 23px),#ece6db}
+.t-nordic .cover .inner{justify-content:flex-end}
+.t-nordic .cover .eyebrow{color:var(--muted);letter-spacing:.4em;font-size:.72em}
+.t-nordic .cover .orn{display:block;width:48px;height:1px;background:var(--ink);margin:12px 0 18px}
+.t-nordic .cover .h1{font-size:3em;font-weight:200;letter-spacing:.14em;line-height:1.1}
+/* Coastal: airy and rounded, wave-edged cover photo, wave band on every page */
+.book.t-coastal{--body:"Trebuchet MS","Segoe UI",sans-serif}
+.t-coastal .cover .photo{-webkit-mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0H100V88C82 99 66 78 46 89S14 97 0 88Z'/></svg>") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0H100V88C82 99 66 78 46 89S14 97 0 88Z'/></svg>") 0 0/100% 100% no-repeat}
+.t-coastal .cover .photo.empty{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='26' viewBox='0 0 80 26'><path d='M0 13C10 5 30 5 40 13S70 21 80 13' fill='none' stroke='%231f7fb3' stroke-opacity='.22' stroke-width='2'/></svg>"),linear-gradient(#cfe6f3,#eef6fb)}
+.t-coastal .cover .eyebrow{letter-spacing:.14em;font-weight:700}
+.t-coastal .cover .h1{font-size:3em}
+.t-coastal .cover .orn{display:block;width:70px;height:10px;margin:0 auto 12px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 10'><path d='M1 5C9 0 17 0 23 5S38 10 47 5 61 0 69 5' fill='none' stroke='%231f7fb3' stroke-width='2'/></svg>") center/contain no-repeat}
+.t-coastal .page h2{background:var(--soft);border:0;border-radius:999px;padding:.22em .9em;font-size:1.5em}
+.t-coastal .page h3{font-size:1.05em}
+.t-coastal .box{border-radius:18px;background:transparent;border:1.5px solid #bcdcee}
+.t-coastal ul.rules li{border-bottom:1px dashed #bcdcee}
+.t-coastal ul.rules li::before{background:transparent;border:2.5px solid var(--accent);width:11px;height:11px;top:.95em}
+.t-coastal ol.steps li::before{border-radius:50%}
+.paged.t-coastal .page::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10mm;pointer-events:none;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><path d='M0 8C25 0 50 16 75 8S125 0 150 8 175 16 200 8V20H0Z' fill='%231f7fb3' fill-opacity='.15'/><path d='M0 13C25 6 50 20 75 13S125 6 150 13 175 20 200 13V20H0Z' fill='%231f7fb3' fill-opacity='.35'/></svg>") 0 100%/100% 100% no-repeat}
+/* Terracotta: warm Mediterranean, arched cover window, sunburst, numbered house rules */
+.paged.t-terracotta .page{border-top:5mm solid var(--accent)}
+body.guest .t-terracotta .cover{border-top:6px solid var(--accent)}
+.paged.t-terracotta .cover .photo{width:118mm;height:140mm;margin:16mm auto 0;border-radius:59mm 59mm 0 0}
+body.guest .t-terracotta .cover .photo{width:72%;height:230px;margin:24px auto 0;border-radius:999px 999px 0 0}
+.t-terracotta .cover .photo.empty{background:repeating-conic-gradient(from 0deg at 50% 100%,#efc9b0 0 5deg,#f7e6da 5deg 10deg)}
+.t-terracotta .cover .h1{font-style:italic;font-weight:400;font-size:3.1em}
+.t-terracotta .cover .orn{display:block;width:56px;height:8px;margin:0 auto 14px;background:radial-gradient(circle,var(--accent) 2.6px,transparent 3px) 0 0/19px 8px repeat-x}
+.t-terracotta .page h2{display:flex;align-items:center;gap:.6em;border:0;font-style:italic;font-weight:400;font-size:1.95em;color:var(--accent)}
+.t-terracotta .page h2::after{content:"";flex:1;height:2px;background:color-mix(in srgb,var(--accent) 35%,transparent)}
+.t-terracotta .page h3{color:var(--ink);font-style:italic;font-weight:400;font-size:1.2em}
+.t-terracotta ul.rules{counter-reset:r}
+.t-terracotta ul.rules li{counter-increment:r;padding-left:36px}
+.t-terracotta ul.rules li::before{content:counter(r);width:22px;height:22px;top:.45em;left:0;color:#fff;font-size:.7em;font-weight:700;display:grid;place-items:center;line-height:1}
+.t-terracotta .box{border-radius:0 22px 0 22px}
+.t-terracotta .signoff{color:var(--accent);font-size:1.35em}
+/* Sage: botanical, double frame, oval cover, hand-drawn sprig ornaments, serif text */
+.book.t-sage{--body:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.paged.t-sage .page::after{content:"";position:absolute;inset:7mm;border:3px double #9db08c;pointer-events:none}
+.paged.t-sage .cover .photo{width:118mm;height:146mm;margin:22mm auto 0;border-radius:50%}
+body.guest .t-sage .cover .photo{width:210px;height:250px;margin:26px auto 0;border-radius:50%}
+.t-sage .cover .photo.empty{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><g fill='none' stroke='%235d7a4a' stroke-opacity='.3'><path d='M22 5c8 6 8 23 0 30-8-7-8-24 0-30zM22 8v30'/></g></svg>") center/44px,var(--soft)}
+.t-sage .cover .eyebrow{text-transform:none;letter-spacing:.04em;font-style:italic;font-size:1.15em}
+.t-sage .cover .h1{font-style:italic;font-weight:400}
+.t-sage .cover .orn,.t-sage .page h2::after{display:block;content:"";width:100px;height:16px;margin:0 auto 12px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 16'><path d='M2 8H36M64 8H98' stroke='%235d7a4a' stroke-width='.8'/><path d='M50 1c3 3 3 11 0 14-3-3-3-11 0-14z' fill='%235d7a4a'/><path d='M45 8c-2-4-6-5-9-4 1 3 5 4 9 4zM55 8c2-4 6-5 9-4-1 3-5 4-9 4zM45 8c-2 4-6 5-9 4 1-3 5-4 9-4zM55 8c2 4 6 5 9 4-1-3-5-4-9-4z' fill='%235d7a4a' fill-opacity='.65'/></svg>") center/contain no-repeat}
+.t-sage .page h2{display:block;text-align:center;border:0;font-style:italic;font-weight:400;font-size:1.9em;padding:0}
+.t-sage .page h2::after{margin:.25em auto 0}
+.t-sage .page h3{font-style:italic;font-weight:400;font-size:1.2em}
+.t-sage ul.rules li::before{width:9px;height:9px;border-radius:0 100% 0 100%;top:1.05em}
+.t-sage ul.ticks li::before{content:"~";font-weight:400}
+.t-sage .box{background:transparent;border:1px solid #c9d4bd;border-radius:4px}
+.t-sage .signoff{text-align:center}
+/* Linen: editorial magazine, full-bleed cover with overlaid title, drop caps */
+.book.t-linen{--body:"Helvetica Neue",Arial,sans-serif}
+.t-linen .cover{background:#2e2a26;color:#f4efe7}
+.t-linen .cover .photo{position:absolute;inset:0;height:auto!important;margin:0}
+.t-linen .cover .photo.has::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.7))}
+.t-linen .cover .photo.empty{background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 2px,transparent 2px 9px),linear-gradient(160deg,#544a40,#1f1b18)}
+.t-linen .cover .inner{justify-content:flex-end;text-align:left}
+.paged.t-linen .cover .inner{padding:0 18mm 10mm}
+.t-linen .cover .eyebrow{color:#e8dccb;letter-spacing:.4em;font-size:.78em}
+.t-linen .cover .orn{display:block;height:1px;background:rgba(255,255,255,.5);margin:2px 0 16px}
+.t-linen .cover .h1{color:#fff;font-size:4.2em;font-weight:400;line-height:1.02}
+.t-linen .cover .tag,.t-linen .cover .addr,.t-linen .cover .maplink{color:#e8dccb}
+.t-linen .cover .pfoot{color:#cfc4b4;border-top-color:rgba(255,255,255,.25)}
+body.guest .t-linen .cover{min-height:470px}
+.t-linen .page h2{display:block;border:0;border-top:2px solid var(--ink);padding-top:.3em;font-size:2.3em;font-weight:400;line-height:1.1}
+.t-linen .page h2+p::first-letter{float:left;font-family:var(--head);font-size:3.6em;line-height:.8;padding:.06em .1em 0 0}
+.t-linen .page h3{color:var(--ink);font-family:var(--body);text-transform:uppercase;letter-spacing:.2em;font-size:.74em}
+.t-linen ul.rules li::before{content:"—";background:none;width:auto;height:auto;top:.5em;left:0;color:var(--muted);border-radius:0}
+.t-linen ul.ticks li::before{content:"—";font-weight:400;color:var(--muted)}
+.t-linen ul.ticks li{padding-left:28px}
+.t-linen .box{background:transparent;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);border-radius:0;padding:.8em 0}
+.t-linen ol.steps li::before{border-width:1px;border-radius:50%}
+.t-linen .signoff{font-size:1.7em}
+/* Alpine: bold Swiss poster style, red edge on every page, red title block, numbered sections */
+.book.t-alpine{--body:"Helvetica Neue",Arial,sans-serif;counter-reset:sec}
+.paged.t-alpine .page{border-left:9mm solid var(--accent)}
+body.guest .t-alpine .page{border-left:6px solid var(--accent)}
+.t-alpine .page h2{display:block;border:0;border-top:5px solid var(--ink);padding-top:.3em;font-size:2em;font-weight:800;counter-increment:sec}
+.t-alpine .page h2::before{content:counter(sec,decimal-leading-zero);display:block;font-size:.48em;color:var(--accent);letter-spacing:.1em;margin-bottom:.1em}
+.t-alpine .page h3{color:var(--ink);font-family:var(--body);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.82em}
+.t-alpine ul.rules li{border-bottom:1px solid #ddd}
+.t-alpine ul.rules li::before{border-radius:0}
+.t-alpine ul.ticks li::before{content:"";width:8px;height:8px;background:var(--ink);top:.7em}
+.t-alpine .box{border-radius:0;background:#f3f3f3;border-left:5px solid var(--ink)}
+.t-alpine ol.steps li::before{border-radius:0;border-color:var(--ink);border-width:2.5px}
+.t-alpine .cover{text-align:left;background:var(--accent)}
+.t-alpine .cover .photo.empty{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50' preserveAspectRatio='none'><path d='M0 50L22 18L34 32L56 6L80 34L90 24L100 34V50Z' fill='%23b3242f' fill-opacity='.18'/><path d='M0 50L18 30L30 40L48 20L70 44L84 34L100 46V50Z' fill='%23b3242f' fill-opacity='.3'/></svg>") 0 100%/100% 70% no-repeat,linear-gradient(#e0e0e0 1px,transparent 1px) 0 0/12mm 12mm,linear-gradient(90deg,#e0e0e0 1px,transparent 1px) 0 0/12mm 12mm,#fff}
+.t-alpine .cover .inner,.t-alpine .cover .eyebrow,.t-alpine .cover .h1,.t-alpine .cover .tag,.t-alpine .cover .addr,.t-alpine .cover .maplink{color:#fff}
+.t-alpine .cover .h1{font-size:3.5em;font-weight:900;line-height:1}
+.t-alpine .cover .orn{display:block;width:30mm;height:5px;background:#fff;margin:4mm 0 6mm}
+.t-alpine .cover .pfoot{color:rgba(255,255,255,.85);border-top-color:rgba(255,255,255,.4)}
+/* Lagoon: modern geometric, split cover, circle motifs, striped lists */
+.book.t-lagoon{--body:"Avenir Next","Segoe UI",sans-serif}
+.paged.t-lagoon .page{background:radial-gradient(circle at 100% 0,rgba(15,139,141,.16) 0 22mm,transparent 22.3mm),radial-gradient(circle at 0 100%,rgba(15,139,141,.08) 0 14mm,transparent 14.3mm),var(--bg)}
+.t-lagoon .cover{display:grid;grid-template-columns:46% 1fr;grid-template-rows:1fr auto;text-align:left}
+.paged.t-lagoon .cover{background:var(--soft)}
+.t-lagoon .cover .photo{grid-row:1/3;height:auto!important}
+.t-lagoon .cover .inner,.t-lagoon .cover .pfoot{grid-column:2}
+.paged.t-lagoon .cover .inner{padding:12mm 12mm}
+.paged.t-lagoon .cover .pfoot{margin:0 12mm 12mm}
+.t-lagoon .cover .photo.empty{background:repeating-radial-gradient(circle at 0 100%,rgba(15,139,141,.4) 0 1.5px,transparent 1.5px 9mm),#bfe7e4}
+.t-lagoon .cover .orn{display:block;width:14mm;height:14mm;border-radius:50%;background:var(--accent);margin:0 0 7mm}
+.t-lagoon .cover .h1{font-size:2.6em}
+body.guest .t-lagoon .cover{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+body.guest .t-lagoon .cover .photo{grid-row:auto;height:180px!important}
+body.guest .t-lagoon .cover .inner{grid-column:1}
+body.guest .t-lagoon .cover .orn{width:36px;height:36px;margin-bottom:16px}
+.t-lagoon .page h2{display:flex;align-items:center;gap:.5em;border:0;font-size:1.7em}
+.t-lagoon .page h2::before{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--accent);flex:none}
+.t-lagoon .box{border-radius:0 24px 0 24px}
+.t-lagoon ul.rules li{border-bottom:0;padding-left:30px}
+.t-lagoon ul.rules li:nth-child(odd){background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.t-lagoon ul.rules li::before{border-radius:0;transform:rotate(45deg);width:8px;height:8px;left:10px}
+.t-lagoon ol.steps li::before{border-radius:50%}
+/* Midnight: dark Art Deco, gold double frame, centred titles between gold rules */
+.book.t-midnight{--body:"Helvetica Neue",Arial,sans-serif}
+.paged.t-midnight .page::after{content:"";position:absolute;inset:7mm;border:1px solid rgba(227,183,91,.75);outline:1px solid rgba(227,183,91,.35);outline-offset:-2.5mm;pointer-events:none}
+.paged.t-midnight .cover .photo{margin:20mm 20mm 0;height:132mm;border:1px solid var(--accent);outline:1px solid var(--accent);outline-offset:3px}
+.t-midnight .cover .photo.empty{background:repeating-conic-gradient(from -90deg at 50% 100%,rgba(227,183,91,.28) 0 .8deg,transparent .8deg 9deg),radial-gradient(circle at 50% 100%,#2c3247,#151821 72%)}
+.t-midnight .cover .eyebrow{letter-spacing:.5em;font-size:.74em}
+.t-midnight .cover .h1{text-transform:uppercase;letter-spacing:.14em;font-weight:400;color:var(--accent);font-size:2.6em}
+.t-midnight .cover .orn{display:block;width:120px;height:12px;margin:0 auto 16px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'><path d='M0 6H46M74 6H120' stroke='%23e3b75b'/><path d='M60 0l6 6-6 6-6-6z' fill='%23e3b75b'/><path d='M49 6l3-3 3 3-3 3zM65 6l3-3 3 3-3 3z' fill='none' stroke='%23e3b75b'/></svg>") center/contain no-repeat}
+.t-midnight .page h2{display:flex;align-items:center;gap:.8em;border:0;text-transform:uppercase;letter-spacing:.2em;font-weight:400;font-size:1.3em;color:var(--accent);text-align:center}
+.t-midnight .page h2::before,.t-midnight .page h2::after{content:"";flex:1;height:3px;border-top:1px solid var(--accent);border-bottom:1px solid var(--accent)}
+.t-midnight .page h3{text-transform:uppercase;letter-spacing:.16em;font-size:.82em;font-weight:400}
+.t-midnight ul.rules li{border-bottom-color:rgba(227,183,91,.18)}
+.t-midnight ul.rules li::before{border-radius:0;transform:rotate(45deg);width:7px;height:7px}
+.t-midnight .box{background:transparent;border:1px solid rgba(227,183,91,.5);border-radius:0}
+.t-midnight .signoff{color:var(--accent);text-align:center}
 @media (max-width:900px){
   .layout{grid-template-columns:1fr}
   .editor{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--ui-line)}
@@ -258,7 +406,7 @@ body.guest{background:var(--gbg,#fff)}
   <span class="pro-badge" id="proState" style="display:none">PRO</span>
   <nav class="topnav hide-sm"><a href="../de/gaestemappe-vorlage.html">Ratgeber</a> <a href="#pricing">Preise</a> <a href="../" hreflang="en" lang="en">English</a> <a href="../sv/" hreflang="sv" lang="sv">Svenska</a></nav>
   <div class="spacer"></div>
-  <button class="btn ghost small" id="btnDark" type="button" title="Heller / dunkler Modus" aria-label="Heller / dunkler Modus">🌓</button>
+  <button class="btn ghost small" id="btnDark" type="button" title="Heller / dunkler Modus" aria-label="Heller / dunkler Modus">Dark mode</button>
   <button class="btn ghost small hide-sm" id="btnExample" title="Formular mit einer Beispiel-Unterkunft füllen">Beispiel laden</button>
   <button class="btn small hide-sm" id="btnExport" title="Ihre Daten als Datei herunterladen">Datei speichern</button>
   <button class="btn small hide-sm" id="btnImport" title="Gespeicherte Datei öffnen">Datei öffnen</button>
@@ -272,10 +420,10 @@ body.guest{background:var(--gbg,#fff)}
     <h1 class="app-h1">Gästemappe für Ferienwohnung &amp; Ferienhaus erstellen – kostenlos</h1>
     <p class="hint" style="margin:4px 0 12px">Füllen Sie aus, was Sie möchten – leere Abschnitte werden übersprungen. Alles bleibt in Ihrem Browser. Nichts wird hochgeladen.</p>
     <div class="tpl-row"><label for="tplSel"><b>Mit einer Vorlage starten</b></label>
-      <button class="btn small primary" type="button" id="tplOpen">🖼 Vorlagen ansehen</button>
+      <button class="btn small primary" type="button" id="tplOpen">Vorlagen ansehen</button>
       <select id="tplSel"><option value="">Auswählen…</option><option value="cabin">Ferienhaus / Hütte</option><option value="apartment">Stadtwohnung</option><option value="beach">Strand- / Ferienhaus am Meer</option><option value="chalet">Skihütte / Chalet</option><option value="family">Familienhaus</option><option value="studio">Zimmer in Ihrer Wohnung</option><option value="farm">Bauernhof auf dem Land</option><option value="blank">Leer (alles löschen)</option></select></div>
 
-    <details class="sec" open><summary>🏡 Unterkunft</summary><div class="sec-body">
+    <details class="sec" open><summary>Unterkunft</summary><div class="sec-body">
       <label class="field"><span>Name der Unterkunft</span><input data-k="property.name" placeholder="z. B. Das Seehäuschen"></label>
       <label class="field"><span>Untertitel</span><input data-k="property.tagline" placeholder="z. B. Ihr gemütliches Zuhause am Wasser"></label>
       <label class="field"><span>Adresse</span><input data-k="property.address" placeholder="Straße, Ort"></label>
@@ -288,13 +436,13 @@ body.guest{background:var(--gbg,#fff)}
       <div class="inline-actions"><button class="btn small" id="coverRemove" type="button">Bild entfernen</button></div>
     </div></details>
 
-    <details class="sec"><summary>👋 Begrüßung</summary><div class="sec-body">
+    <details class="sec"><summary>Begrüßung</summary><div class="sec-body">
       <label class="field"><span>Nachricht an Ihre Gäste</span><textarea data-k="welcome" rows="5"></textarea></label>
-      <div class="ai-box"><b>✨ Mit KI entwerfen.</b> Kopieren Sie einen fertigen Prompt, fügen Sie ihn in Claude (oder einen anderen KI-Chat) ein und übernehmen Sie die Antwort oben.
+      <div class="ai-box"><b>Mit KI entwerfen.</b> Kopieren Sie einen fertigen Prompt, fügen Sie ihn in Claude (oder einen anderen KI-Chat) ein und übernehmen Sie die Antwort oben.
         <div class="inline-actions" style="margin-top:6px"><button class="btn small" type="button" data-ai="welcome">Begrüßungs-Prompt kopieren</button></div><textarea class="ai-fallback" style="display:none" readonly></textarea></div>
     </div></details>
 
-    <details class="sec"><summary>🔑 Anreise &amp; Check-in</summary><div class="sec-body">
+    <details class="sec"><summary>Anreise &amp; Check-in</summary><div class="sec-body">
       <div class="row2">
         <label class="field"><span>Check-in ab</span><input data-k="checkin.time" placeholder="15:00"></label>
         <label class="field"><span>Check-out bis</span><input data-k="checkout.time" placeholder="11:00"></label>
@@ -306,7 +454,7 @@ body.guest{background:var(--gbg,#fff)}
       <p class="hint">Ein Link „In Karten öffnen“ zu Ihrer Adresse wird automatisch in den Handy-Guide eingefügt.</p>
     </div></details>
 
-    <details class="sec"><summary>📶 Wi‑Fi</summary><div class="sec-body">
+    <details class="sec"><summary>Wi‑Fi</summary><div class="sec-body">
       <div class="row2">
         <label class="field"><span>Netzwerkname</span><input data-k="wifi.ssid"></label>
         <label class="field"><span>Passwort</span><input data-k="wifi.password"></label>
@@ -314,34 +462,34 @@ body.guest{background:var(--gbg,#fff)}
       <p class="hint">Ein QR-Code zum Verbinden wird automatisch eingefügt. Tipp: Wählen Sie neben „Drucken“ das „WLAN-Schild“ für eine einseitige Karte für Kühlschrank oder Tür.</p>
     </div></details>
 
-    <details class="sec"><summary>📋 Hausordnung</summary><div class="sec-body">
+    <details class="sec"><summary>Hausordnung</summary><div class="sec-body">
       <label class="field"><span>Eine Regel pro Zeile</span><textarea data-k="rules" data-list="1" rows="6"></textarea></label>
-      <div class="ai-box"><b>✨ Ideen gesucht?</b> <a href="../de/gaestemappe-vorlage.html" target="_blank" rel="noopener">Beispiele für die Hausordnung</a> oder einen Prompt für Ihren KI-Chat kopieren.
+      <div class="ai-box"><b>Ideen gesucht?</b> <a href="../de/gaestemappe-vorlage.html" target="_blank" rel="noopener">Beispiele für die Hausordnung</a> oder einen Prompt für Ihren KI-Chat kopieren.
         <div class="inline-actions" style="margin-top:6px"><button class="btn small" type="button" data-ai="rules">Hausordnungs-Prompt kopieren</button></div><textarea class="ai-fallback" style="display:none" readonly></textarea></div>
     </div></details>
 
-    <details class="sec"><summary>🧺 Ausstattung &amp; gut zu wissen</summary><div class="sec-body">
+    <details class="sec"><summary>Ausstattung &amp; gut zu wissen</summary><div class="sec-body">
       <label class="field"><span>Das stellen wir bereit – ein Punkt pro Zeile (Bettwäsche, Handtücher, Kaffee, Föhn…)</span><textarea data-k="amenities" data-list="1" rows="5"></textarea></label>
       <label class="field"><span>Gut zu wissen (Handyempfang, Leitungswasser, Eigenheiten des Hauses…)</span><textarea data-k="goodToKnow" rows="3"></textarea></label>
     </div></details>
 
-    <details class="sec"><summary>🛠 So funktioniert alles</summary><div class="sec-body">
+    <details class="sec"><summary>So funktioniert alles</summary><div class="sec-body">
       <p class="hint">Heizung, TV, Kaffeemaschine, Sauna, Müll und Recycling…</p>
       <div id="howtoList"></div>
       <button class="btn small" type="button" id="addHowto">+ Hinzufügen</button>
     </div></details>
 
-    <details class="sec"><summary>📍 Tipps in der Umgebung</summary><div class="sec-body">
+    <details class="sec"><summary>Tipps in der Umgebung</summary><div class="sec-body">
       <div id="placesList"></div>
       <div class="inline-actions"><button class="btn small" type="button" id="addPlace">+ Ort hinzufügen</button></div>
-      <div class="ai-box"><b>✨ Liste in Sekunden füllen.</b> Prompt kopieren, in Claude (oder einen anderen KI-Chat) einfügen und die Antwort unten einfügen. Prüfen Sie die Tipps vor dem Drucken selbst.
+      <div class="ai-box"><b>Liste in Sekunden füllen.</b> Prompt kopieren, in Claude (oder einen anderen KI-Chat) einfügen und die Antwort unten einfügen. Prüfen Sie die Tipps vor dem Drucken selbst.
         <div class="inline-actions" style="margin-top:6px"><button class="btn small" type="button" data-ai="places">Orte-Prompt kopieren</button></div>
         <textarea id="bulkPlaces" aria-label="Orte einfügen, einer pro Zeile" placeholder="Name | Essen | Kurzer Tipp | https://link (optional)"></textarea>
         <div class="inline-actions" style="margin-top:6px"><button class="btn small" type="button" id="importPlaces">Diese Orte hinzufügen</button></div>
       </div>
     </div></details>
 
-    <details class="sec"><summary>🚨 Notfall</summary><div class="sec-body">
+    <details class="sec"><summary>Notfall</summary><div class="sec-body">
       <div class="row2">
         <label class="field"><span>Notrufnummer</span><input data-k="emergency.number" placeholder="112"></label>
         <label class="field"><span>Nächstes Krankenhaus / Arzt</span><input data-k="emergency.hospital"></label>
@@ -349,7 +497,7 @@ body.guest{background:var(--gbg,#fff)}
       <label class="field"><span>Weitere Infos (Feuerlöscher, Erste-Hilfe-Kasten, Haupthahn…)</span><textarea data-k="emergency.notes" rows="3"></textarea></label>
     </div></details>
 
-    <details class="sec"><summary>🧳 Abreise</summary><div class="sec-body">
+    <details class="sec"><summary>Abreise</summary><div class="sec-body">
       <label class="field"><span>Vor der Abreise – ein Schritt pro Zeile</span><textarea data-k="checkout.steps" data-list="1" rows="5"></textarea></label>
       <label class="field"><span>Abschiedsgruß</span><input data-k="signoff" placeholder="Gute Heimreise!"></label>
       <p class="hint"><a href="../de/gaestemappe-vorlage.html" target="_blank" rel="noopener">Beispiele für die Abreise</a></p>
@@ -421,14 +569,14 @@ body.guest{background:var(--gbg,#fff)}
 
   <h2>Alles, was eine Gästemappe braucht</h2>
   <ul class="feat">
-    <li><b>📶 WLAN mit QR-Code</b>Gäste scannen mit der Handykamera und sind online. Auch als einseitiges Schild.</li>
-    <li><b>🔑 Anreise &amp; Check-in</b>Schlüsselbox, Türcode, Parken, Wegbeschreibung und öffentliche Verkehrsmittel.</li>
-    <li><b>📋 Hausordnung</b>Kurz, freundlich und klar.</li>
-    <li><b>🧺 Ausstattung</b>Bettwäsche, Handtücher, Kaffee und mehr – damit Gäste wissen, was sie mitbringen müssen.</li>
-    <li><b>🛠 So funktioniert alles</b>Heizung, Sauna, Kamin, TV, Waschmaschine, Mülltrennung.</li>
-    <li><b>📍 Tipps in der Umgebung</b>Essen, Trinken, Ausflüge, Einkaufen, mit Kartenlinks.</li>
-    <li><b>🚨 Notfall</b>112, nächstes Krankenhaus, Feuerlöscher, Erste-Hilfe-Kasten.</li>
-    <li><b>🧳 Abreise-Checkliste</b>Schritte zum Abhaken, damit alles so bleibt, wie Sie es möchten.</li>
+    <li><b>WLAN mit QR-Code</b>Gäste scannen mit der Handykamera und sind online. Auch als einseitiges Schild.</li>
+    <li><b>Anreise &amp; Check-in</b>Schlüsselbox, Türcode, Parken, Wegbeschreibung und öffentliche Verkehrsmittel.</li>
+    <li><b>Hausordnung</b>Kurz, freundlich und klar.</li>
+    <li><b>Ausstattung</b>Bettwäsche, Handtücher, Kaffee und mehr – damit Gäste wissen, was sie mitbringen müssen.</li>
+    <li><b>So funktioniert alles</b>Heizung, Sauna, Kamin, TV, Waschmaschine, Mülltrennung.</li>
+    <li><b>Tipps in der Umgebung</b>Essen, Trinken, Ausflüge, Einkaufen, mit Kartenlinks.</li>
+    <li><b>Notfall</b>112, nächstes Krankenhaus, Feuerlöscher, Erste-Hilfe-Kasten.</li>
+    <li><b>Abreise-Checkliste</b>Schritte zum Abhaken, damit alles so bleibt, wie Sie es möchten.</li>
   </ul>
 
   <h2 id="pricing">Kostenlos oder Pro</h2>
@@ -2836,9 +2984,9 @@ const LS_STATE = UI_LANG==="en"?"wbm_state_v1":"wbm_state_v1_"+UI_LANG, LS_LIC =
 
 /* ---------- editor (UI) strings ---------- */
 const UI = {
- en:{saveFail:"Couldn't save. The cover photo may be too large.",pasteKey:"Please paste your license key.",demoKey:"That was a demo key. Buy Pro to get your own WBM key.",noOrg:"License checking isn't configured yet.",inactive:"That key isn't active.",notFound:"We couldn't find that key. Check for typos.",server:"Couldn't check the key right now ({s}). Try again in a minute.",network:"Couldn't reach the license server. Check your connection.",checking:"Checking…",unlocked:"Pro unlocked. Thank you! 🎉",already:"Thank you! Pro is already active on this browser.",thanks:"Thank you for buying Pro! 🎉",promptCopied:"Prompt copied. Paste it into Claude or another AI chat.",copyBelow:"Copy the prompt from the box below.",linkCopied:"Link copied",noQr:"No QR code to download",exampleLoaded:"Example loaded.",undo:"Undo",opened:"Opened {f}",badFile:"That file couldn't be read.",noCheckout:"Checkout isn't connected yet.",added:"Added {n} place(s)",noLines:"No lines found. Use: Name | Category | Tip | Link",tooLong:"Guide too long for a QR code. Shorten some texts, or just send the link.",longGuide:"Long guide: the printed QR code is detailed. Print it at least 6 cm wide, or shorten a few texts.",broken:"This guest link looks broken or incomplete.",tplApplied:"Template applied. Your property, Wi‑Fi and places were kept.",cleared:"Cleared.",overflow:"Too long for one page – it continues on the next sheet",title:"Title",instructions:"Instructions",name:"Name",type:"Type",tip:"Tip",link:"Link (optional)",remove:"Remove",moveUp:"Move up",yourPlace:"Your place",guestGuide:"guest guide",signNeedsWifi:"Add your Wi‑Fi name to make a sign.",themeAuto:"Follows your device (light/dark)",themeDark:"Dark mode",themeLight:"Light mode",tplProDesign:"Its suggested design is part of Pro.",proDesign:"★ PRO DESIGN"},
- sv:{saveFail:"Kunde inte spara. Omslagsbilden kan vara för stor.",pasteKey:"Klistra in din licensnyckel.",demoKey:"Det var en demonyckel. Köp Pro för att få en egen WBM-nyckel.",noOrg:"Licenskontrollen är inte inställd än.",inactive:"Nyckeln är inte aktiv.",notFound:"Vi hittade inte nyckeln. Kontrollera stavningen.",server:"Kunde inte kontrollera nyckeln just nu ({s}). Försök igen om en minut.",network:"Kunde inte nå licensservern. Kontrollera din anslutning.",checking:"Kontrollerar…",unlocked:"Pro är upplåst. Tack! 🎉",already:"Tack! Pro är redan aktivt i den här webbläsaren.",thanks:"Tack för att du köpte Pro! 🎉",promptCopied:"Prompten är kopierad. Klistra in den i Claude eller en annan AI-chatt.",copyBelow:"Kopiera prompten från rutan nedan.",linkCopied:"Länken är kopierad",noQr:"Ingen QR-kod att ladda ner",exampleLoaded:"Exemplet är inläst.",undo:"Ångra",opened:"Öppnade {f}",badFile:"Filen kunde inte läsas.",noCheckout:"Kassan är inte ansluten än.",added:"La till {n} plats(er)",noLines:"Inga rader hittades. Använd: Namn | Kategori | Tips | Länk",tooLong:"Guiden är för lång för en QR-kod. Korta några texter, eller skicka bara länken.",longGuide:"Lång guide: den utskrivna QR-koden blir detaljrik. Skriv ut den minst 6 cm bred, eller korta några texter.",broken:"Gästlänken verkar trasig eller ofullständig.",tplApplied:"Mallen är tillagd. Boende, Wi‑Fi och platser behölls.",cleared:"Rensat.",overflow:"För lång för en sida – fortsätter på nästa ark",title:"Rubrik",instructions:"Instruktioner",name:"Namn",type:"Typ",tip:"Tips",link:"Länk (valfritt)",remove:"Ta bort",moveUp:"Flytta upp",yourPlace:"Ditt boende",guestGuide:"gästguide",signNeedsWifi:"Fyll i Wi‑Fi-namnet för att göra en skylt.",themeAuto:"Följer enheten (ljust/mörkt)",themeDark:"Mörkt läge",themeLight:"Ljust läge",tplProDesign:"Den föreslagna designen ingår i Pro.",proDesign:"★ PRO-DESIGN"},
- de:{saveFail:"Speichern fehlgeschlagen. Das Titelbild ist eventuell zu groß.",pasteKey:"Bitte fügen Sie Ihren Lizenzschlüssel ein.",demoKey:"Das war ein Demo-Schlüssel. Kaufen Sie Pro, um einen eigenen WBM-Schlüssel zu erhalten.",noOrg:"Die Lizenzprüfung ist noch nicht eingerichtet.",inactive:"Dieser Schlüssel ist nicht aktiv.",notFound:"Schlüssel nicht gefunden. Bitte auf Tippfehler prüfen.",server:"Der Schlüssel kann gerade nicht geprüft werden ({s}). Bitte in einer Minute erneut versuchen.",network:"Lizenzserver nicht erreichbar. Bitte Internetverbindung prüfen.",checking:"Wird geprüft…",unlocked:"Pro ist freigeschaltet. Danke! 🎉",already:"Danke! Pro ist in diesem Browser bereits aktiv.",thanks:"Danke für Ihren Kauf von Pro! 🎉",promptCopied:"Prompt kopiert. Fügen Sie ihn in Claude oder einen anderen KI-Chat ein.",copyBelow:"Kopieren Sie den Prompt aus dem Feld unten.",linkCopied:"Link kopiert",noQr:"Kein QR-Code zum Herunterladen",exampleLoaded:"Beispiel geladen.",undo:"Rückgängig",opened:"{f} geöffnet",badFile:"Die Datei konnte nicht gelesen werden.",noCheckout:"Die Kasse ist noch nicht verbunden.",added:"{n} Ort(e) hinzugefügt",noLines:"Keine Zeilen gefunden. Format: Name | Kategorie | Tipp | Link",tooLong:"Der Guide ist zu lang für einen QR-Code. Kürzen Sie einige Texte oder senden Sie nur den Link.",longGuide:"Langer Guide: Der gedruckte QR-Code ist sehr fein. Drucken Sie ihn mindestens 6 cm breit oder kürzen Sie einige Texte.",broken:"Dieser Gäste-Link scheint defekt oder unvollständig zu sein.",tplApplied:"Vorlage übernommen. Unterkunft, WLAN und Orte wurden beibehalten.",cleared:"Geleert.",overflow:"Zu lang für eine Seite – wird auf dem nächsten Blatt fortgesetzt",title:"Titel",instructions:"Anleitung",name:"Name",type:"Art",tip:"Tipp",link:"Link (optional)",remove:"Entfernen",moveUp:"Nach oben",yourPlace:"Ihre Unterkunft",guestGuide:"Gästeguide",signNeedsWifi:"Geben Sie den WLAN-Namen ein, um ein Schild zu erstellen.",themeAuto:"Folgt dem Gerät (hell/dunkel)",themeDark:"Dunkler Modus",themeLight:"Heller Modus",tplProDesign:"Das vorgeschlagene Design ist Teil von Pro.",proDesign:"★ PRO-DESIGN"}
+ en:{saveFail:"Couldn't save. The cover photo may be too large.",pasteKey:"Please paste your license key.",demoKey:"That was a demo key. Buy Pro to get your own WBM key.",noOrg:"License checking isn't configured yet.",inactive:"That key isn't active.",notFound:"We couldn't find that key. Check for typos.",server:"Couldn't check the key right now ({s}). Try again in a minute.",network:"Couldn't reach the license server. Check your connection.",checking:"Checking…",unlocked:"Pro unlocked. Thank you!",already:"Thank you! Pro is already active on this browser.",thanks:"Thank you for buying Pro!",promptCopied:"Prompt copied. Paste it into Claude or another AI chat.",copyBelow:"Copy the prompt from the box below.",linkCopied:"Link copied",noQr:"No QR code to download",exampleLoaded:"Example loaded.",undo:"Undo",opened:"Opened {f}",badFile:"That file couldn't be read.",noCheckout:"Checkout isn't connected yet.",added:"Added {n} place(s)",noLines:"No lines found. Use: Name | Category | Tip | Link",tooLong:"Guide too long for a QR code. Shorten some texts, or just send the link.",longGuide:"Long guide: the printed QR code is detailed. Print it at least 6 cm wide, or shorten a few texts.",broken:"This guest link looks broken or incomplete.",tplApplied:"Template applied. Your property, Wi‑Fi and places were kept.",cleared:"Cleared.",overflow:"Too long for one page – it continues on the next sheet",title:"Title",instructions:"Instructions",name:"Name",type:"Type",tip:"Tip",link:"Link (optional)",remove:"Remove",moveUp:"Move up",yourPlace:"Your place",guestGuide:"guest guide",signNeedsWifi:"Add your Wi‑Fi name to make a sign.",themeAuto:"Follows your device (light/dark)",themeDark:"Dark mode",themeLight:"Light mode",tplProDesign:"Its suggested design is part of Pro.",proDesign:"★ PRO DESIGN"},
+ sv:{saveFail:"Kunde inte spara. Omslagsbilden kan vara för stor.",pasteKey:"Klistra in din licensnyckel.",demoKey:"Det var en demonyckel. Köp Pro för att få en egen WBM-nyckel.",noOrg:"Licenskontrollen är inte inställd än.",inactive:"Nyckeln är inte aktiv.",notFound:"Vi hittade inte nyckeln. Kontrollera stavningen.",server:"Kunde inte kontrollera nyckeln just nu ({s}). Försök igen om en minut.",network:"Kunde inte nå licensservern. Kontrollera din anslutning.",checking:"Kontrollerar…",unlocked:"Pro är upplåst. Tack!",already:"Tack! Pro är redan aktivt i den här webbläsaren.",thanks:"Tack för att du köpte Pro!",promptCopied:"Prompten är kopierad. Klistra in den i Claude eller en annan AI-chatt.",copyBelow:"Kopiera prompten från rutan nedan.",linkCopied:"Länken är kopierad",noQr:"Ingen QR-kod att ladda ner",exampleLoaded:"Exemplet är inläst.",undo:"Ångra",opened:"Öppnade {f}",badFile:"Filen kunde inte läsas.",noCheckout:"Kassan är inte ansluten än.",added:"La till {n} plats(er)",noLines:"Inga rader hittades. Använd: Namn | Kategori | Tips | Länk",tooLong:"Guiden är för lång för en QR-kod. Korta några texter, eller skicka bara länken.",longGuide:"Lång guide: den utskrivna QR-koden blir detaljrik. Skriv ut den minst 6 cm bred, eller korta några texter.",broken:"Gästlänken verkar trasig eller ofullständig.",tplApplied:"Mallen är tillagd. Boende, Wi‑Fi och platser behölls.",cleared:"Rensat.",overflow:"För lång för en sida – fortsätter på nästa ark",title:"Rubrik",instructions:"Instruktioner",name:"Namn",type:"Typ",tip:"Tips",link:"Länk (valfritt)",remove:"Ta bort",moveUp:"Flytta upp",yourPlace:"Ditt boende",guestGuide:"gästguide",signNeedsWifi:"Fyll i Wi‑Fi-namnet för att göra en skylt.",themeAuto:"Följer enheten (ljust/mörkt)",themeDark:"Mörkt läge",themeLight:"Ljust läge",tplProDesign:"Den föreslagna designen ingår i Pro.",proDesign:"★ PRO-DESIGN"},
+ de:{saveFail:"Speichern fehlgeschlagen. Das Titelbild ist eventuell zu groß.",pasteKey:"Bitte fügen Sie Ihren Lizenzschlüssel ein.",demoKey:"Das war ein Demo-Schlüssel. Kaufen Sie Pro, um einen eigenen WBM-Schlüssel zu erhalten.",noOrg:"Die Lizenzprüfung ist noch nicht eingerichtet.",inactive:"Dieser Schlüssel ist nicht aktiv.",notFound:"Schlüssel nicht gefunden. Bitte auf Tippfehler prüfen.",server:"Der Schlüssel kann gerade nicht geprüft werden ({s}). Bitte in einer Minute erneut versuchen.",network:"Lizenzserver nicht erreichbar. Bitte Internetverbindung prüfen.",checking:"Wird geprüft…",unlocked:"Pro ist freigeschaltet. Danke!",already:"Danke! Pro ist in diesem Browser bereits aktiv.",thanks:"Danke für Ihren Kauf von Pro!",promptCopied:"Prompt kopiert. Fügen Sie ihn in Claude oder einen anderen KI-Chat ein.",copyBelow:"Kopieren Sie den Prompt aus dem Feld unten.",linkCopied:"Link kopiert",noQr:"Kein QR-Code zum Herunterladen",exampleLoaded:"Beispiel geladen.",undo:"Rückgängig",opened:"{f} geöffnet",badFile:"Die Datei konnte nicht gelesen werden.",noCheckout:"Die Kasse ist noch nicht verbunden.",added:"{n} Ort(e) hinzugefügt",noLines:"Keine Zeilen gefunden. Format: Name | Kategorie | Tipp | Link",tooLong:"Der Guide ist zu lang für einen QR-Code. Kürzen Sie einige Texte oder senden Sie nur den Link.",longGuide:"Langer Guide: Der gedruckte QR-Code ist sehr fein. Drucken Sie ihn mindestens 6 cm breit oder kürzen Sie einige Texte.",broken:"Dieser Gäste-Link scheint defekt oder unvollständig zu sein.",tplApplied:"Vorlage übernommen. Unterkunft, WLAN und Orte wurden beibehalten.",cleared:"Geleert.",overflow:"Zu lang für eine Seite – wird auf dem nächsten Blatt fortgesetzt",title:"Titel",instructions:"Anleitung",name:"Name",type:"Art",tip:"Tipp",link:"Link (optional)",remove:"Entfernen",moveUp:"Nach oben",yourPlace:"Ihre Unterkunft",guestGuide:"Gästeguide",signNeedsWifi:"Geben Sie den WLAN-Namen ein, um ein Schild zu erstellen.",themeAuto:"Folgt dem Gerät (hell/dunkel)",themeDark:"Dunkler Modus",themeLight:"Heller Modus",tplProDesign:"Das vorgeschlagene Design ist Teil von Pro.",proDesign:"★ PRO-DESIGN"}
 };
 const U=(k,v)=>{let s=(UI[UI_LANG]&&UI[UI_LANG][k])||UI.en[k]||k;if(v)Object.keys(v).forEach(x=>s=s.replace("{"+x+"}",v[x]));return s};
 
@@ -2848,7 +2996,7 @@ const L = {
  sv:{welcome:"Välkommen",welcomeTo:"Välkommen till",yourHost:"Din värd",arrival:"Ankomst",checkin:"Incheckning",from:"Från",checkout:"Utcheckning",by:"Senast",getIn:"Så kommer du in",parking:"Parkering",wifi:"Wi‑Fi",network:"Nätverk",password:"Lösenord",scan:"Skanna med mobilkameran för att ansluta",rules:"Husregler",howto:"Så fungerar allt",places:"Lokala favoriter",emergency:"Nödläge",emergencyNo:"Nödnummer",hospital:"Närmaste sjukhus",host:"Värd",phone:"Telefon",email:"E-post",before:"Innan du åker",guide:"Öppna guiden i mobilen",map:"Karta",cats:{eat:"Äta",drink:"Dricka",see:"Se & göra",shop:"Handla",essentials:"Bra att ha",other:"Övrigt"},made:"Gjord med",gettingHere:"Hitta hit",directions:"Vägbeskrivning",transport:"Kollektivtrafik",amenities:"Det här finns",goodToKnow:"Bra att veta",openMaps:"Öppna i Kartor",copy:"Kopiera lösenord",copied:"Kopierat!",scanGuide:"Skanna för gästguiden",house:"Huset"},
  de:{welcome:"Willkommen",welcomeTo:"Herzlich willkommen",yourHost:"Ihr Gastgeber",arrival:"Anreise",checkin:"Check-in",from:"Ab",checkout:"Check-out",by:"Bis",getIn:"So kommen Sie hinein",parking:"Parken",wifi:"WLAN",network:"Netzwerk",password:"Passwort",scan:"Mit der Handykamera scannen, um zu verbinden",rules:"Hausregeln",howto:"So funktioniert alles",places:"Lokale Tipps",emergency:"Notfall",emergencyNo:"Notruf",hospital:"Nächstes Krankenhaus",host:"Gastgeber",phone:"Telefon",email:"E-Mail",before:"Vor der Abreise",guide:"Diesen Guide auf dem Handy öffnen",map:"Karte",cats:{eat:"Essen",drink:"Trinken",see:"Erleben",shop:"Einkaufen",essentials:"Wichtiges",other:"Sonstiges"},made:"Erstellt mit",gettingHere:"So finden Sie uns",directions:"Wegbeschreibung",transport:"Öffentliche Verkehrsmittel",amenities:"Das stellen wir bereit",goodToKnow:"Gut zu wissen",openMaps:"In Karten öffnen",copy:"Passwort kopieren",copied:"Kopiert!",scanGuide:"Scannen für den Gästeguide",house:"Das Haus"},
  es:{welcome:"Bienvenidos",welcomeTo:"Bienvenidos a",yourHost:"Tu anfitrión",arrival:"Llegada",checkin:"Entrada",from:"Desde",checkout:"Salida",by:"Antes de",getIn:"Cómo entrar",parking:"Aparcamiento",wifi:"Wi‑Fi",network:"Red",password:"Contraseña",scan:"Escanea con la cámara del móvil para conectarte",rules:"Normas de la casa",howto:"Cómo funciona todo",places:"Nuestros favoritos",emergency:"Emergencias",emergencyNo:"Número de emergencia",hospital:"Hospital más cercano",host:"Anfitrión",phone:"Teléfono",email:"Correo",before:"Antes de irte",guide:"Abre esta guía en tu móvil",map:"Mapa",cats:{eat:"Comer",drink:"Beber",see:"Ver y hacer",shop:"Compras",essentials:"Básicos",other:"Otros"},made:"Hecho con",gettingHere:"Cómo llegar",directions:"Indicaciones",transport:"Transporte público",amenities:"Qué incluye",goodToKnow:"Información útil",openMaps:"Abrir en Mapas",copy:"Copiar contraseña",copied:"¡Copiado!",scanGuide:"Escanea para ver la guía",house:"La casa"},
- fr:{welcome:"Bienvenue",welcomeTo:"Bienvenue à",yourHost:"Votre hôte",arrival:"Arrivée",checkin:"Arrivée",from:"À partir de",checkout:"Départ",by:"Avant",getIn:"Comment entrer",parking:"Stationnement",wifi:"Wi‑Fi",network:"Réseau",password:"Mot de passe",scan:"Scannez avec l’appareil photo pour vous connecter",rules:"Règles de la maison",howto:"Mode d’emploi",places:"Nos bonnes adresses",emergency:"Urgences",emergencyNo:"Numéro d’urgence",hospital:"Hôpital le plus proche",host:"Hôte",phone:"Téléphone",email:"E-mail",before:"Avant de partir",guide:"Ouvrez ce guide sur votre téléphone",map:"Carte",cats:{eat:"Manger",drink:"Boire",see:"À voir",shop:"Shopping",essentials:"Essentiels",other:"Autres"},made:"Créé avec",gettingHere:"Comment venir",directions:"Itinéraire",transport:"Transports en commun",amenities:"Ce qui est fourni",goodToKnow:"Bon à savoir",openMaps:"Ouvrir la carte",copy:"Copier le mot de passe",copied:"Copié !",scanGuide:"Scannez pour le guide",house:"La maison"},
+ fr:{welcome:"Bienvenue",welcomeTo:"Bienvenue à",yourHost:"Votre hôte",arrival:"Arrivée",checkin:"Arrivée",from:"À partir de",checkout:"Départ",by:"Avant",getIn:"Comment entrer",parking:"Stationnement",wifi:"Wi‑Fi",network:"Réseau",password:"Mot de passe",scan:"Scannez avec l’appareil photo pour vous connecter",rules:"Règles de la maison",howto:"Mode d’emploi",places:"Nos bonnes adresses",emergency:"Urgences",emergencyNo:"Numéro d’urgence",hospital:"Hôpital le plus proche",host:"Hôte",phone:"Téléphone",email:"E-mail",before:"Avant de partir",guide:"Ouvrez ce guide sur votre téléphone",map:"Carte",cats:{eat:"Manger",drink:"Boire",see:"À voir",shop:"Shopping",essentials:"Essentiels",other:"Autres"},made:"Créé avec",gettingHere:"Comment venir",directions:"Itinéraire",transport:"Transports en commun",amenities:"Ce qui est fourni",goodToKnow:"Bon à savoir",openMaps:"Ouvrir la carte",copy:"Copier le mot de passe",copied:"Copié!",scanGuide:"Scannez pour le guide",house:"La maison"},
  it:{welcome:"Benvenuti",welcomeTo:"Benvenuti a",yourHost:"Il vostro host",arrival:"Arrivo",checkin:"Check-in",from:"Dalle",checkout:"Check-out",by:"Entro le",getIn:"Come entrare",parking:"Parcheggio",wifi:"Wi‑Fi",network:"Rete",password:"Password",scan:"Inquadra con la fotocamera per connetterti",rules:"Regole della casa",howto:"Come funziona tutto",places:"I nostri preferiti",emergency:"Emergenze",emergencyNo:"Numero di emergenza",hospital:"Ospedale più vicino",host:"Host",phone:"Telefono",email:"Email",before:"Prima di partire",guide:"Apri questa guida sul telefono",map:"Mappa",cats:{eat:"Mangiare",drink:"Bere",see:"Da vedere",shop:"Shopping",essentials:"Essenziali",other:"Altro"},made:"Creato con",gettingHere:"Come arrivare",directions:"Indicazioni",transport:"Trasporti pubblici",amenities:"Cosa forniamo",goodToKnow:"Buono a sapersi",openMaps:"Apri in Mappe",copy:"Copia password",copied:"Copiato!",scanGuide:"Inquadra per la guida",house:"La casa"},
  nl:{welcome:"Welkom",welcomeTo:"Welkom in",yourHost:"Je host",arrival:"Aankomst",checkin:"Inchecken",from:"Vanaf",checkout:"Uitchecken",by:"Uiterlijk",getIn:"Zo kom je binnen",parking:"Parkeren",wifi:"Wifi",network:"Netwerk",password:"Wachtwoord",scan:"Scan met je telefooncamera om te verbinden",rules:"Huisregels",howto:"Zo werkt alles",places:"Onze tips in de buurt",emergency:"Noodgevallen",emergencyNo:"Alarmnummer",hospital:"Dichtstbijzijnde ziekenhuis",host:"Host",phone:"Telefoon",email:"E-mail",before:"Voor vertrek",guide:"Open deze gids op je telefoon",map:"Kaart",cats:{eat:"Eten",drink:"Drinken",see:"Zien & doen",shop:"Winkelen",essentials:"Handig",other:"Overig"},made:"Gemaakt met",gettingHere:"Hoe kom je hier",directions:"Routebeschrijving",transport:"Openbaar vervoer",amenities:"Wat we bieden",goodToKnow:"Goed om te weten",openMaps:"Open in Kaarten",copy:"Wachtwoord kopiëren",copied:"Gekopieerd!",scanGuide:"Scan voor de gastengids",house:"Het huis"},
  da:{welcome:"Velkommen",welcomeTo:"Velkommen til",yourHost:"Din vært",arrival:"Ankomst",checkin:"Indtjekning",from:"Fra",checkout:"Udtjekning",by:"Senest",getIn:"Sådan kommer du ind",parking:"Parkering",wifi:"Wi‑Fi",network:"Netværk",password:"Adgangskode",scan:"Scan med mobilkameraet for at forbinde",rules:"Husregler",howto:"Sådan virker tingene",places:"Lokale favoritter",emergency:"Nødsituationer",emergencyNo:"Alarmnummer",hospital:"Nærmeste hospital",host:"Vært",phone:"Telefon",email:"E-mail",before:"Inden du rejser",guide:"Åbn guiden på din mobil",map:"Kort",cats:{eat:"Spise",drink:"Drikke",see:"Se & opleve",shop:"Shopping",essentials:"Praktisk",other:"Andet"},made:"Lavet med",gettingHere:"Find vej",directions:"Vejvisning",transport:"Offentlig transport",amenities:"Det stiller vi til rådighed",goodToKnow:"Godt at vide",openMaps:"Åbn i Kort",copy:"Kopiér adgangskode",copied:"Kopieret!",scanGuide:"Scan for gæsteguiden",house:"Huset"},
@@ -3073,8 +3221,8 @@ TPL.de={
   emergencyNotes:"Feuerlöscher und Löschdecke in der Küche. Erste-Hilfe-Kasten im Flur. Die Hofadresse für den Rettungsdienst steht auf dem Deckblatt.",signoff:"Danke für Ihren Besuch – kommen Sie im Frühling wieder, wenn die Lämmer da sind!"}
 };
 
-/* ---------- gallery: icon, suggested design and a one-line description per template ---------- */
-const TPL_META={cabin:{icon:"🌲",theme:"nordic"},apartment:{icon:"🏙️",theme:"classic"},beach:{icon:"🌊",theme:"coastal"},chalet:{icon:"🏔️",theme:"alpine"},family:{icon:"🧸",theme:"terracotta"},studio:{icon:"🛏️",theme:"linen"},farm:{icon:"🐓",theme:"sage"}};
+/* ---------- gallery: suggested design and a one-line description per template ---------- */
+const TPL_META={cabin:{theme:"nordic"},apartment:{theme:"classic"},beach:{theme:"coastal"},chalet:{theme:"alpine"},family:{theme:"terracotta"},studio:{theme:"linen"},farm:{theme:"sage"}};
 const TPL_INFO={
  en:{cabin:"Fireplace, sauna, well water and quiet nights",apartment:"Building entry, neighbours, AC and the bin room",beach:"Outdoor shower, beach gear, barbecue and sun",chalet:"Boot room, snow chains, frost-safe heating",family:"Travel cot, stair gate, garden and toys",studio:"Shared kitchen and bathroom, keys and privacy",farm:"Animals, gates, well water and dark nights"},
  sv:{cabin:"Kamin, bastu, brunnsvatten och lugna kvällar",apartment:"Port, grannar, AC och soprummet",beach:"Utedusch, strandsaker, grill och sol",chalet:"Torkrum, snökedjor och frostsäker värme",family:"Resesäng, trappgrind, trädgård och leksaker",studio:"Delat kök och badrum, nycklar och lugn och ro",farm:"Djur, grindar, brunnsvatten och mörka nätter"},
@@ -3168,9 +3316,9 @@ function renderBook(st,opts){
   const addPage=(id,html,cls)=>{if(!html)return;pages.push(`<section class="page ${cls||""}" id="pg-${id}"><div class="content">${html}</div>${footer(t,st,n++)}</section>`)};
   const h1tag=G?"h1":"div";
   // cover
-  const photo=st.cover&&!G?`<div class="photo has" style="background-image:url('${st.cover}')"></div>`:`<div class="photo empty" aria-hidden="true">${esc(st.icon||"✦")}</div>`;
-  const addrHtml=p.address?`<div class="addr">${esc(p.address)}${G?`<br><a class="maplink" href="${esc(mapUrl(p.address))}" target="_blank" rel="noopener">📍 ${esc(t.openMaps)}</a>`:""}</div>`:"";
-  pages.push(`<section class="page cover" id="pg-cover">${photo}<div class="inner"><div class="eyebrow">${esc(t.welcomeTo)}</div><${h1tag} class="h1">${esc(p.name||U("yourPlace"))}</${h1tag}>${p.tagline?`<p class="tag">${esc(p.tagline)}</p>`:""}${addrHtml}</div>${footer(t,st,n++)}</section>`);
+  const photo=st.cover&&!G?`<div class="photo has" style="background-image:url('${st.cover}')"></div>`:`<div class="photo empty" aria-hidden="true"></div>`;
+  const addrHtml=p.address?`<div class="addr">${esc(p.address)}${G?`<br><a class="maplink" href="${esc(mapUrl(p.address))}" target="_blank" rel="noopener">${esc(t.openMaps)}</a>`:""}</div>`:"";
+  pages.push(`<section class="page cover" id="pg-cover">${photo}<div class="inner"><div class="eyebrow">${esc(t.welcomeTo)}</div><div class="orn" aria-hidden="true"></div><${h1tag} class="h1">${esc(p.name||U("yourPlace"))}</${h1tag}>${p.tagline?`<p class="tag">${esc(p.tagline)}</p>`:""}${addrHtml}</div>${footer(t,st,n++)}</section>`);
   // welcome + host + wifi
   let h="";
   if(st.welcome){h+=`<h2>${esc(t.welcome)}</h2><p>${nl(st.welcome)}</p>`}
@@ -3185,7 +3333,7 @@ function renderBook(st,opts){
     if(ci.time||co.time)h+=`<div class="box kv">${ci.time?`<b>${esc(t.checkin)}</b><span>${esc(t.from)} ${esc(ci.time)}</span>`:""}${co.time?`<b>${esc(t.checkout)}</b><span>${esc(t.by)} ${esc(co.time)}</span>`:""}</div>`;
     if(ci.instructions)h+=`<h3>${esc(t.getIn)}</h3><p>${nl(ci.instructions)}</p>`;
     if(ci.parking)h+=`<h3>${esc(t.parking)}</h3><p>${nl(ci.parking)}</p>`;
-    if(gt.directions||gt.transport){h+=`<h3>${esc(t.gettingHere)}</h3>`;if(gt.directions)h+=`<p>${nl(gt.directions)}</p>`;if(gt.transport)h+=`<p><b>${esc(t.transport)}:</b> ${nl(gt.transport)}</p>`;if(G&&p.address)h+=`<p><a class="maplink" href="${esc(mapUrl(p.address))}" target="_blank" rel="noopener">📍 ${esc(t.openMaps)}</a></p>`}
+    if(gt.directions||gt.transport){h+=`<h3>${esc(t.gettingHere)}</h3>`;if(gt.directions)h+=`<p>${nl(gt.directions)}</p>`;if(gt.transport)h+=`<p><b>${esc(t.transport)}:</b> ${nl(gt.transport)}</p>`;if(G&&p.address)h+=`<p><a class="maplink" href="${esc(mapUrl(p.address))}" target="_blank" rel="noopener">${esc(t.openMaps)}</a></p>`}
   }
   addPage("arrival",h);
   // house: rules + amenities + good to know
@@ -3204,12 +3352,12 @@ function renderBook(st,opts){
   if(places.length){
     h=`<h2>${esc(t.places)}</h2>`;const tw=town(p.address);
     CAT_KEYS.forEach(c=>{const ps=places.filter(x=>(CAT_KEYS.includes(x.category)?x.category:"other")===c);if(!ps.length)return;
-      h+=`<h3>${esc(t.cats[c])}</h3>`+ps.map(x=>{const u=safeUrl(x.url);const links=[u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}</a>`:"",G?`<a href="${esc(mapUrl(x.name+(tw?", "+tw:"")))}" target="_blank" rel="noopener">📍 ${esc(t.map)}</a>`:""].filter(Boolean).join("");return `<div class="place"><div class="pn">${esc(x.name)}</div>${x.note?`<div>${nl(x.note)}</div>`:""}${links?`<div class="links">${links}</div>`:""}</div>`}).join("")});
+      h+=`<h3>${esc(t.cats[c])}</h3>`+ps.map(x=>{const u=safeUrl(x.url);const links=[u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}</a>`:"",G?`<a href="${esc(mapUrl(x.name+(tw?", "+tw:"")))}" target="_blank" rel="noopener">${esc(t.map)}</a>`:""].filter(Boolean).join("");return `<div class="place"><div class="pn">${esc(x.name)}</div>${x.note?`<div>${nl(x.note)}</div>`:""}${links?`<div class="links">${links}</div>`:""}</div>`}).join("")});
     addPage("places",h);
   }
   // emergency + checkout
   h="";const em=st.emergency||{};
-  if(em.number||em.hospital||em.notes){h+=`<h2>${esc(t.emergency)}</h2><div class="box">${em.number?`<div class="muted">${esc(t.emergencyNo)}</div><div class="emerg"><a href="tel:${esc(em.number.replace(/[^+\d]/g,""))}" style="color:inherit;text-decoration:none">${esc(em.number)}</a></div>`:""}${em.hospital?`<div class="muted" style="margin-top:10px">${esc(t.hospital)}</div><div>${esc(em.hospital)}${G?` · <a class="maplink" href="${esc(mapUrl(em.hospital))}" target="_blank" rel="noopener">📍 ${esc(t.map)}</a>`:""}</div>`:""}</div>${em.notes?`<p>${nl(em.notes)}</p>`:""}`}
+  if(em.number||em.hospital||em.notes){h+=`<h2>${esc(t.emergency)}</h2><div class="box">${em.number?`<div class="muted">${esc(t.emergencyNo)}</div><div class="emerg"><a href="tel:${esc(em.number.replace(/[^+\d]/g,""))}" style="color:inherit;text-decoration:none">${esc(em.number)}</a></div>`:""}${em.hospital?`<div class="muted" style="margin-top:10px">${esc(t.hospital)}</div><div>${esc(em.hospital)}${G?` · <a class="maplink" href="${esc(mapUrl(em.hospital))}" target="_blank" rel="noopener">${esc(t.map)}</a>`:""}</div>`:""}</div>${em.notes?`<p>${nl(em.notes)}</p>`:""}`}
   const steps=(co.steps||[]).filter(Boolean);
   if(steps.length||co.time){h+=`<h2 class="${h?"next":""}">${esc(t.checkout)}${co.time?" · "+esc(co.time):""}</h2>${steps.length?`<h3>${esc(t.before)}</h3><ol class="steps">${steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:""}`}
   if(st.signoff)h+=`<p class="signoff">${nl(st.signoff)}</p>`;
@@ -3303,18 +3451,20 @@ $("#tplSel").onchange=e=>{const v=e.target.value;e.target.value="";if(v)applyTem
 function applyTemplate(v){
   if(v==="blank"){withUndo(U("cleared"),()=>{const k={theme:state.theme,lang:state.lang,paper:state.paper,mode:state.mode};state=Object.assign(blank(),k)});return}
   const tp=(TPL[state.lang]||TPL[UI_LANG]||TPL.en)[v];if(!tp)return;const meta=TPL_META[v]||{};
-  withUndo(U("tplApplied")+(meta.theme&&!pro&&!FREE_THEMES.includes(meta.theme)?" "+U("tplProDesign"):""),()=>{const s=clone(tp);state.welcome=s.welcome;state.rules=s.rules;state.amenities=s.amenities;state.goodToKnow=s.goodToKnow;state.howto=s.howto;state.checkout.steps=s.checkout;state.emergency.notes=s.emergencyNotes;state.signoff=s.signoff;state.icon=meta.icon||"";if(pro&&meta.theme)state.theme=meta.theme;if(!state.emergency.number&&UI_LANG!=="en")state.emergency.number="112"});
+  withUndo(U("tplApplied")+(meta.theme&&!pro&&!FREE_THEMES.includes(meta.theme)?" "+U("tplProDesign"):""),()=>{const s=clone(tp);state.welcome=s.welcome;state.rules=s.rules;state.amenities=s.amenities;state.goodToKnow=s.goodToKnow;state.howto=s.howto;state.checkout.steps=s.checkout;state.emergency.notes=s.emergencyNotes;state.signoff=s.signoff;if(pro&&meta.theme)state.theme=meta.theme;if(!state.emergency.number&&UI_LANG!=="en")state.emergency.number="112"});
 }
 function tplLabel(v){const o=document.querySelector(`#tplSel option[value="${v}"]`);return o?o.textContent:v}
 function buildGallery(){
   const lang=TPL[state.lang]?state.lang:(TPL[UI_LANG]?UI_LANG:"en");const info=TPL_INFO[lang]||TPL_INFO.en;
   $("#tgrid").innerHTML=Object.keys(TPL_META).map(v=>{const tp=TPL[lang][v],meta=TPL_META[v];
-    const tmp=Object.assign(blank(),{lang:state.lang,theme:meta.theme,icon:meta.icon,property:Object.assign(blank().property,{name:tplLabel(v),tagline:info[v]}),rules:tp.rules.slice(0,6),amenities:tp.amenities,goodToKnow:tp.goodToKnow});
+    const tmp=Object.assign(blank(),{lang:state.lang,theme:meta.theme,property:Object.assign(blank().property,{name:tplLabel(v),tagline:info[v]}),rules:tp.rules.slice(0,6),amenities:tp.amenities,goodToKnow:tp.goodToKnow});
     const html=renderBook(tmp,{}).replace(/ id="pg-[^"]+"/g,"");
     const proB=!pro&&!FREE_THEMES.includes(meta.theme)?`<span class="pro-badge">${esc(U("proDesign"))}</span>`:"";
-    return `<button type="button" class="tcard" data-tpl="${v}"><div class="tthumb" aria-hidden="true"><div class="book paged t-${meta.theme}">${html}</div></div><h3>${esc(meta.icon)} ${esc(tplLabel(v))}${proB}</h3><p>${esc(info[v])}</p></button>`}).join("");
+    return `<button type="button" class="tcard" data-tpl="${v}"><div class="tthumb" aria-hidden="true"><div class="book paged t-${meta.theme}">${html}</div></div><h3>${esc(tplLabel(v))}${proB}</h3><p>${esc(info[v])}</p></button>`}).join("");
 }
-function openGallery(){lastFocus=document.activeElement;buildGallery();$("#tplModal").classList.add("open");setTimeout(()=>{const c=document.querySelector(".tcard");if(c)c.focus()},30)}
+function openGallery(){lastFocus=document.activeElement;buildGallery();$("#tplModal").classList.add("open");fitThumbs();setTimeout(()=>{const c=document.querySelector(".tcard");if(c)c.focus()},30)}
+function fitThumbs(){document.querySelectorAll(".tthumb").forEach(t=>{const b=t.querySelector(".book");if(!b)return;b.style.zoom=1;const w=b.scrollWidth||1622;b.style.zoom=((t.clientWidth-16)/w).toFixed(4)})}
+window.addEventListener("resize",()=>{if($("#tplModal").classList.contains("open"))fitThumbs()});
 function closeGallery(){$("#tplModal").classList.remove("open");if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 $("#tplOpen").onclick=openGallery;$("#tplClose").onclick=closeGallery;
 $("#tplModal").addEventListener("click",e=>{if(e.target.id==="tplModal"){closeGallery();return}const c=e.target.closest("[data-tpl]");if(c){closeGallery();applyTemplate(c.dataset.tpl)}});
@@ -3331,7 +3481,8 @@ $("#paperSel").onchange=e=>{state.paper=e.target.value;changed()};
 $("#modeSel").onchange=e=>{state.mode=e.target.value;changed()};
 
 /* light / dark mode: light by default, dark only when the visitor picks it (remembered) */
-$("#btnDark").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme!=="dark";if(dark){r.dataset.theme="dark";try{localStorage.setItem("wbm_ui_theme","dark")}catch(e){}}else{delete r.dataset.theme;try{localStorage.removeItem("wbm_ui_theme")}catch(e){}}toast(U(dark?"themeDark":"themeLight"))};
+$("#btnDark").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme!=="dark";if(dark){r.dataset.theme="dark";try{localStorage.setItem("wbm_ui_theme","dark")}catch(e){}}else{delete r.dataset.theme;try{localStorage.removeItem("wbm_ui_theme")}catch(e){}}toast(U(dark?"themeDark":"themeLight"));darkLbl()};
+function darkLbl(){$("#btnDark").textContent=U(document.documentElement.dataset.theme==="dark"?"themeLight":"themeDark")}darkLbl();
 /* top buttons */
 $("#btnPrint").onclick=()=>{clearTimeout(rT);render().then(()=>window.print())};
 $("#btnExample").onclick=()=>withUndo(U("exampleLoaded"),()=>{const k={theme:state.theme,lang:state.lang,paper:state.paper,mode:state.mode};state=Object.assign(example(),k)});
