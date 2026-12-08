@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tirpety.github.io/welcome-book-maker/sitemap.xml
