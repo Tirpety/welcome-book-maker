@@ -1,5 +1,5 @@
-// Welcome Book Maker offline cache – network first, cache fallback. mxf14c41
-const C="wbm-mxf14c41";const CORE=["./","./sv/","./de/","./favicon.svg","./manifest.webmanifest"];
+// Welcome Book Maker offline cache – network first, cache fallback. mxf1g7s4
+const C="wbm-mxf1g7s4";const CORE=["./","./sv/","./de/","./favicon.svg","./manifest.webmanifest"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);if(u.origin!==location.origin)return;
