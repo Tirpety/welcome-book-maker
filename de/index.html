@@ -130,6 +130,23 @@ details.sec[open]>summary::after{content:"–"}
 footer.site{text-align:center;color:var(--ui-muted);font-size:13.5px;padding:20px 20px 34px;line-height:2}
 footer.site a{margin:0 4px}
 
+/* Pro preview (free users can try Pro designs and languages) */
+.pv-bar{max-width:800px;margin:0 auto 16px;display:none;gap:10px 12px;align-items:center;flex-wrap:wrap;background:#fff8e6;border:1px solid #ecd9a3;color:#4a3800;border-radius:12px;padding:10px 14px;font-size:14px}
+:root[data-theme=dark] .pv-bar{background:#2a2414;border-color:#5a4a20;color:#f0dfb0}
+.pv-bar.open{display:flex}
+.pv-bar p{margin:0;flex:1;min-width:220px}
+.pvmark{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-30deg);font:800 70px/1 -apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.06em;color:rgba(128,128,128,.2);white-space:nowrap;pointer-events:none;z-index:6;text-transform:uppercase}
+.dstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 2px}
+.dthumb{border:1px solid var(--ui-line);border-radius:8px;background:var(--ui-bg);padding:6px 4px 4px;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;overflow:hidden;min-width:0}
+.dthumb:hover,.dthumb:focus-visible{border-color:var(--ui-accent)}
+.dthumb .dt{width:100%;display:flex;justify-content:center;overflow:hidden;pointer-events:none}
+.dthumb .page{margin:0!important;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.dthumb small{font-size:11.5px;color:var(--ui-muted)}
+.modal .alt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pv-guest{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#1d2125;color:#fff;font:14px/1.4 -apple-system,"Segoe UI",sans-serif;padding:10px 14px;text-align:center}
+.pv-guest a{color:#f3e3b5}
+body.guest.pv{padding-bottom:60px}
+
 /* ============ THE BOOK ============ */
 .book{--bg:#fff;--ink:#1f2328;--muted:#5d646b;--accent:#2f6f5e;--soft:#eef4f1;--head:Georgia,"Times New Roman",serif;--body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--head-tt:none;--head-ls:0;margin:0 auto;position:relative}
 .book.t-coastal{--bg:#f5f9fc;--ink:#12324a;--muted:#4f6a7e;--accent:#1f7fb3;--soft:#e3f0f8;--head:"Trebuchet MS","Segoe UI",sans-serif}
@@ -385,11 +402,19 @@ body.guest .t-lagoon .cover .orn{width:36px;height:36px;margin-bottom:16px}
   .guides-list{columns:1}
   .share-panel.open{flex-direction:column;align-items:stretch}
 }
-@media (max-width:600px){.topbar{flex-wrap:wrap;row-gap:8px;padding:8px 12px}.topbar .spacer{flex-basis:100%;height:0}.toolbar label{display:none}.row2{grid-template-columns:1fr}}
+.mbar{display:none}
+@media (max-width:900px){
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--ui-panel);border-top:1px solid var(--ui-line);box-shadow:0 -4px 16px rgba(0,0,0,.06);transition:transform .2s}
+  .mbar .btn{flex:1;text-align:center;padding:10px 12px}
+  .mbar.hide{transform:translateY(110%)}
+  .layout{padding-bottom:64px}
+  body.guest .mbar{display:none}
+}
+@media (max-width:600px){.topbar{position:static;flex-wrap:wrap;row-gap:8px;padding:8px 12px}.editor{top:0}.topbar .spacer{flex-basis:100%;height:0}.toolbar label{display:none}.row2{grid-template-columns:1fr}}
 @media print{
   body{background:#fff}
-  .topbar,.editor,.toolbar,.seo,footer.site,.share-panel,.toast,.modal-bg,.guest-nav,.no-print,.skip{display:none!important}
-  .layout{display:block;min-height:0}
+  .topbar,.editor,.toolbar,.seo,footer.site,.share-panel,.toast,.modal-bg,.guest-nav,.no-print,.skip,.mbar,.pv-bar,.pv-guest{display:none!important}
+  .layout{display:block;min-height:0;padding-bottom:0!important}
   .preview-wrap{padding:0;overflow:visible}
   .book{zoom:1!important}
   .paged .page{box-shadow:none;border-radius:0;margin:0;break-after:page;page-break-after:always;outline:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -540,6 +565,7 @@ body.guest .t-lagoon .cover .orn{width:36px;height:36px;margin-bottom:16px}
       <div style="flex:1"></div>
       <button class="btn small" id="btnUpgrade">Pro freischalten</button>
     </div>
+    <div class="pv-bar" id="pvBar" role="status"><p id="pvText"></p><button class="btn primary small" id="pvBuy" type="button">Pro freischalten – <span class="priceLbl">€9</span></button><button class="btn small" id="pvFree" type="button">Kostenlose Version nutzen</button></div>
     <div class="share-panel" id="sharePanel">
       <div class="qr" id="shareQr"></div>
       <div style="flex:1;min-width:0">
@@ -647,6 +673,8 @@ body.guest .t-lagoon .cover .orn{width:36px;height:36px;margin-bottom:16px}
   <div class="modal">
     <h2 id="proTitle">Pro freischalten</h2>
     <div class="price"><span class="priceLbl">€9</span> <small>einmalig, für alle Ihre Unterkünfte</small></div>
+    <div class="dstrip" id="dstrip"></div>
+    <p class="hint" style="margin:4px 0 0">Klicken Sie auf ein Design, um es an Ihrer eigenen Mappe auszuprobieren.</p>
     <ul>
       <li>8 zusätzliche Designs</li>
       <li>9 weitere Gästesprachen, u. a. Schwedisch, Dänisch, Niederländisch und Französisch</li>
@@ -655,6 +683,7 @@ body.guest .t-lagoon .cover .orn{width:36px;height:36px;margin-bottom:16px}
     </ul>
     <a class="btn primary" id="buyLink" target="_blank" rel="noopener">Pro kaufen</a>
     <button class="btn ghost" id="closePro">Nicht jetzt</button>
+    <div class="alt"><button class="btn small" id="printFree" type="button" style="display:none">Stattdessen kostenlose Version drucken</button><button class="btn small" id="pvGuest" type="button">Vorschau des Handy-Guides</button></div>
     <p class="hint" style="margin:16px 0 0">Schon gekauft? Fügen Sie den Lizenzschlüssel (beginnt mit WBM) aus der E-Mail von Polar ein:</p>
     <div class="keyrow"><input id="licenseInput" placeholder="WBM-…" autocomplete="off" spellcheck="false" aria-label="Lizenzschlüssel"><button class="btn" id="activateBtn">Aktivieren</button></div>
     <div class="msg" id="licenseMsg" role="status"></div>
@@ -663,6 +692,7 @@ body.guest .t-lagoon .cover .orn{width:36px;height:36px;margin-bottom:16px}
     <div class="demo-note" id="demoNote" style="display:none">Demo-Version: Noch keine echte Kasse verbunden. Testen Sie Pro mit dem Schlüssel <b>DEMO-PRO</b>.</div>
   </div>
 </div>
+<div class="mbar" id="mbar"><button class="btn" id="mJump" type="button">Vorschau</button><button class="btn primary" id="mPrint" type="button">Drucken / PDF speichern</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -2987,9 +3017,9 @@ const LS_STATE = UI_LANG==="en"?"wbm_state_v1":"wbm_state_v1_"+UI_LANG, LS_LIC =
 
 /* ---------- editor (UI) strings ---------- */
 const UI = {
- en:{saveFail:"Couldn't save. The cover photo may be too large.",pasteKey:"Please paste your license key.",demoKey:"That was a demo key. Buy Pro to get your own WBM key.",noOrg:"License checking isn't configured yet.",inactive:"That key isn't active.",notFound:"We couldn't find that key. Check for typos.",server:"Couldn't check the key right now ({s}). Try again in a minute.",network:"Couldn't reach the license server. Check your connection.",checking:"Checking…",unlocked:"Pro unlocked. Thank you!",already:"Thank you! Pro is already active on this browser.",thanks:"Thank you for buying Pro!",promptCopied:"Prompt copied. Paste it into Claude or another AI chat.",copyBelow:"Copy the prompt from the box below.",linkCopied:"Link copied",noQr:"No QR code to download",exampleLoaded:"Example loaded.",undo:"Undo",opened:"Opened {f}",badFile:"That file couldn't be read.",noCheckout:"Checkout isn't connected yet.",added:"Added {n} place(s)",noLines:"No lines found. Use: Name | Category | Tip | Link",tooLong:"Guide too long for a QR code. Shorten some texts, or just send the link.",longGuide:"Long guide: the printed QR code is detailed. Print it at least 6 cm wide, or shorten a few texts.",broken:"This guest link looks broken or incomplete.",tplApplied:"Template applied. Your property, Wi‑Fi and places were kept.",cleared:"Cleared.",overflow:"Too long for one page – it continues on the next sheet",title:"Title",instructions:"Instructions",name:"Name",type:"Type",tip:"Tip",link:"Link (optional)",remove:"Remove",moveUp:"Move up",yourPlace:"Your place",guestGuide:"guest guide",signNeedsWifi:"Add your Wi‑Fi name to make a sign.",themeAuto:"Follows your device (light/dark)",themeDark:"Dark mode",themeLight:"Light mode",tplProDesign:"Its suggested design is part of Pro.",proDesign:"★ PRO DESIGN"},
- sv:{saveFail:"Kunde inte spara. Omslagsbilden kan vara för stor.",pasteKey:"Klistra in din licensnyckel.",demoKey:"Det var en demonyckel. Köp Pro för att få en egen WBM-nyckel.",noOrg:"Licenskontrollen är inte inställd än.",inactive:"Nyckeln är inte aktiv.",notFound:"Vi hittade inte nyckeln. Kontrollera stavningen.",server:"Kunde inte kontrollera nyckeln just nu ({s}). Försök igen om en minut.",network:"Kunde inte nå licensservern. Kontrollera din anslutning.",checking:"Kontrollerar…",unlocked:"Pro är upplåst. Tack!",already:"Tack! Pro är redan aktivt i den här webbläsaren.",thanks:"Tack för att du köpte Pro!",promptCopied:"Prompten är kopierad. Klistra in den i Claude eller en annan AI-chatt.",copyBelow:"Kopiera prompten från rutan nedan.",linkCopied:"Länken är kopierad",noQr:"Ingen QR-kod att ladda ner",exampleLoaded:"Exemplet är inläst.",undo:"Ångra",opened:"Öppnade {f}",badFile:"Filen kunde inte läsas.",noCheckout:"Kassan är inte ansluten än.",added:"La till {n} plats(er)",noLines:"Inga rader hittades. Använd: Namn | Kategori | Tips | Länk",tooLong:"Guiden är för lång för en QR-kod. Korta några texter, eller skicka bara länken.",longGuide:"Lång guide: den utskrivna QR-koden blir detaljrik. Skriv ut den minst 6 cm bred, eller korta några texter.",broken:"Gästlänken verkar trasig eller ofullständig.",tplApplied:"Mallen är tillagd. Boende, Wi‑Fi och platser behölls.",cleared:"Rensat.",overflow:"För lång för en sida – fortsätter på nästa ark",title:"Rubrik",instructions:"Instruktioner",name:"Namn",type:"Typ",tip:"Tips",link:"Länk (valfritt)",remove:"Ta bort",moveUp:"Flytta upp",yourPlace:"Ditt boende",guestGuide:"gästguide",signNeedsWifi:"Fyll i Wi‑Fi-namnet för att göra en skylt.",themeAuto:"Följer enheten (ljust/mörkt)",themeDark:"Mörkt läge",themeLight:"Ljust läge",tplProDesign:"Den föreslagna designen ingår i Pro.",proDesign:"★ PRO-DESIGN"},
- de:{saveFail:"Speichern fehlgeschlagen. Das Titelbild ist eventuell zu groß.",pasteKey:"Bitte fügen Sie Ihren Lizenzschlüssel ein.",demoKey:"Das war ein Demo-Schlüssel. Kaufen Sie Pro, um einen eigenen WBM-Schlüssel zu erhalten.",noOrg:"Die Lizenzprüfung ist noch nicht eingerichtet.",inactive:"Dieser Schlüssel ist nicht aktiv.",notFound:"Schlüssel nicht gefunden. Bitte auf Tippfehler prüfen.",server:"Der Schlüssel kann gerade nicht geprüft werden ({s}). Bitte in einer Minute erneut versuchen.",network:"Lizenzserver nicht erreichbar. Bitte Internetverbindung prüfen.",checking:"Wird geprüft…",unlocked:"Pro ist freigeschaltet. Danke!",already:"Danke! Pro ist in diesem Browser bereits aktiv.",thanks:"Danke für Ihren Kauf von Pro!",promptCopied:"Prompt kopiert. Fügen Sie ihn in Claude oder einen anderen KI-Chat ein.",copyBelow:"Kopieren Sie den Prompt aus dem Feld unten.",linkCopied:"Link kopiert",noQr:"Kein QR-Code zum Herunterladen",exampleLoaded:"Beispiel geladen.",undo:"Rückgängig",opened:"{f} geöffnet",badFile:"Die Datei konnte nicht gelesen werden.",noCheckout:"Die Kasse ist noch nicht verbunden.",added:"{n} Ort(e) hinzugefügt",noLines:"Keine Zeilen gefunden. Format: Name | Kategorie | Tipp | Link",tooLong:"Der Guide ist zu lang für einen QR-Code. Kürzen Sie einige Texte oder senden Sie nur den Link.",longGuide:"Langer Guide: Der gedruckte QR-Code ist sehr fein. Drucken Sie ihn mindestens 6 cm breit oder kürzen Sie einige Texte.",broken:"Dieser Gäste-Link scheint defekt oder unvollständig zu sein.",tplApplied:"Vorlage übernommen. Unterkunft, WLAN und Orte wurden beibehalten.",cleared:"Geleert.",overflow:"Zu lang für eine Seite – wird auf dem nächsten Blatt fortgesetzt",title:"Titel",instructions:"Anleitung",name:"Name",type:"Art",tip:"Tipp",link:"Link (optional)",remove:"Entfernen",moveUp:"Nach oben",yourPlace:"Ihre Unterkunft",guestGuide:"Gästeguide",signNeedsWifi:"Geben Sie den WLAN-Namen ein, um ein Schild zu erstellen.",themeAuto:"Folgt dem Gerät (hell/dunkel)",themeDark:"Dunkler Modus",themeLight:"Heller Modus",tplProDesign:"Das vorgeschlagene Design ist Teil von Pro.",proDesign:"★ PRO-DESIGN"}
+ en:{saveFail:"Couldn't save. The cover photo may be too large.",pasteKey:"Please paste your license key.",demoKey:"That was a demo key. Buy Pro to get your own WBM key.",noOrg:"License checking isn't configured yet.",inactive:"That key isn't active.",notFound:"We couldn't find that key. Check for typos.",server:"Couldn't check the key right now ({s}). Try again in a minute.",network:"Couldn't reach the license server. Check your connection.",checking:"Checking…",unlocked:"Pro unlocked. Thank you!",already:"Thank you! Pro is already active on this browser.",thanks:"Thank you for buying Pro!",promptCopied:"Prompt copied. Paste it into Claude or another AI chat.",copyBelow:"Copy the prompt from the box below.",linkCopied:"Link copied",noQr:"No QR code to download",exampleLoaded:"Example loaded.",undo:"Undo",opened:"Opened {f}",badFile:"That file couldn't be read.",noCheckout:"Checkout isn't connected yet.",added:"Added {n} place(s)",noLines:"No lines found. Use: Name | Category | Tip | Link",tooLong:"Guide too long for a QR code. Shorten some texts, or just send the link.",longGuide:"Long guide: the printed QR code is detailed. Print it at least 6 cm wide, or shorten a few texts.",broken:"This guest link looks broken or incomplete.",tplApplied:"Template applied. Your property, Wi‑Fi and places were kept.",cleared:"Cleared.",overflow:"Too long for one page – it continues on the next sheet",title:"Title",instructions:"Instructions",name:"Name",type:"Type",tip:"Tip",link:"Link (optional)",remove:"Remove",moveUp:"Move up",yourPlace:"Your place",guestGuide:"guest guide",signNeedsWifi:"Add your Wi‑Fi name to make a sign.",themeAuto:"Follows your device (light/dark)",themeDark:"Dark mode",themeLight:"Light mode",tplProDesign:"Showing its Pro design as a preview.",proDesign:"★ PRO DESIGN",pvDesign:"the {d} design",pvLang:"{l} headings",pvAnd:" and ",pvText:"You are previewing {what}, part of Pro. Unlock Pro to print and share it without the watermark, or switch back to the free version.",pvMark:"Pro preview",printTitle:"Your book uses Pro features",pvGuest:"Preview only. The host can share this guide after unlocking Pro.",pvMake:"Make your own",mPreview:"Preview",mEdit:"Edit"},
+ sv:{saveFail:"Kunde inte spara. Omslagsbilden kan vara för stor.",pasteKey:"Klistra in din licensnyckel.",demoKey:"Det var en demonyckel. Köp Pro för att få en egen WBM-nyckel.",noOrg:"Licenskontrollen är inte inställd än.",inactive:"Nyckeln är inte aktiv.",notFound:"Vi hittade inte nyckeln. Kontrollera stavningen.",server:"Kunde inte kontrollera nyckeln just nu ({s}). Försök igen om en minut.",network:"Kunde inte nå licensservern. Kontrollera din anslutning.",checking:"Kontrollerar…",unlocked:"Pro är upplåst. Tack!",already:"Tack! Pro är redan aktivt i den här webbläsaren.",thanks:"Tack för att du köpte Pro!",promptCopied:"Prompten är kopierad. Klistra in den i Claude eller en annan AI-chatt.",copyBelow:"Kopiera prompten från rutan nedan.",linkCopied:"Länken är kopierad",noQr:"Ingen QR-kod att ladda ner",exampleLoaded:"Exemplet är inläst.",undo:"Ångra",opened:"Öppnade {f}",badFile:"Filen kunde inte läsas.",noCheckout:"Kassan är inte ansluten än.",added:"La till {n} plats(er)",noLines:"Inga rader hittades. Använd: Namn | Kategori | Tips | Länk",tooLong:"Guiden är för lång för en QR-kod. Korta några texter, eller skicka bara länken.",longGuide:"Lång guide: den utskrivna QR-koden blir detaljrik. Skriv ut den minst 6 cm bred, eller korta några texter.",broken:"Gästlänken verkar trasig eller ofullständig.",tplApplied:"Mallen är tillagd. Boende, Wi‑Fi och platser behölls.",cleared:"Rensat.",overflow:"För lång för en sida – fortsätter på nästa ark",title:"Rubrik",instructions:"Instruktioner",name:"Namn",type:"Typ",tip:"Tips",link:"Länk (valfritt)",remove:"Ta bort",moveUp:"Flytta upp",yourPlace:"Ditt boende",guestGuide:"gästguide",signNeedsWifi:"Fyll i Wi‑Fi-namnet för att göra en skylt.",themeAuto:"Följer enheten (ljust/mörkt)",themeDark:"Mörkt läge",themeLight:"Ljust läge",tplProDesign:"Visar mallens Pro-design som förhandsvisning.",proDesign:"★ PRO-DESIGN",pvDesign:"designen {d}",pvLang:"rubriker på {l}",pvAnd:" och ",pvText:"Du förhandsvisar {what}, som ingår i Pro. Lås upp Pro för att skriva ut och dela utan vattenstämpel, eller byt tillbaka till gratisversionen.",pvMark:"Pro-förhandsvisning",printTitle:"Din bok använder Pro-funktioner",pvGuest:"Endast förhandsvisning. Värden kan dela guiden när Pro är upplåst.",pvMake:"Gör din egen",mPreview:"Förhandsvisa",mEdit:"Redigera"},
+ de:{saveFail:"Speichern fehlgeschlagen. Das Titelbild ist eventuell zu groß.",pasteKey:"Bitte fügen Sie Ihren Lizenzschlüssel ein.",demoKey:"Das war ein Demo-Schlüssel. Kaufen Sie Pro, um einen eigenen WBM-Schlüssel zu erhalten.",noOrg:"Die Lizenzprüfung ist noch nicht eingerichtet.",inactive:"Dieser Schlüssel ist nicht aktiv.",notFound:"Schlüssel nicht gefunden. Bitte auf Tippfehler prüfen.",server:"Der Schlüssel kann gerade nicht geprüft werden ({s}). Bitte in einer Minute erneut versuchen.",network:"Lizenzserver nicht erreichbar. Bitte Internetverbindung prüfen.",checking:"Wird geprüft…",unlocked:"Pro ist freigeschaltet. Danke!",already:"Danke! Pro ist in diesem Browser bereits aktiv.",thanks:"Danke für Ihren Kauf von Pro!",promptCopied:"Prompt kopiert. Fügen Sie ihn in Claude oder einen anderen KI-Chat ein.",copyBelow:"Kopieren Sie den Prompt aus dem Feld unten.",linkCopied:"Link kopiert",noQr:"Kein QR-Code zum Herunterladen",exampleLoaded:"Beispiel geladen.",undo:"Rückgängig",opened:"{f} geöffnet",badFile:"Die Datei konnte nicht gelesen werden.",noCheckout:"Die Kasse ist noch nicht verbunden.",added:"{n} Ort(e) hinzugefügt",noLines:"Keine Zeilen gefunden. Format: Name | Kategorie | Tipp | Link",tooLong:"Der Guide ist zu lang für einen QR-Code. Kürzen Sie einige Texte oder senden Sie nur den Link.",longGuide:"Langer Guide: Der gedruckte QR-Code ist sehr fein. Drucken Sie ihn mindestens 6 cm breit oder kürzen Sie einige Texte.",broken:"Dieser Gäste-Link scheint defekt oder unvollständig zu sein.",tplApplied:"Vorlage übernommen. Unterkunft, WLAN und Orte wurden beibehalten.",cleared:"Geleert.",overflow:"Zu lang für eine Seite – wird auf dem nächsten Blatt fortgesetzt",title:"Titel",instructions:"Anleitung",name:"Name",type:"Art",tip:"Tipp",link:"Link (optional)",remove:"Entfernen",moveUp:"Nach oben",yourPlace:"Ihre Unterkunft",guestGuide:"Gästeguide",signNeedsWifi:"Geben Sie den WLAN-Namen ein, um ein Schild zu erstellen.",themeAuto:"Folgt dem Gerät (hell/dunkel)",themeDark:"Dunkler Modus",themeLight:"Heller Modus",tplProDesign:"Das Pro-Design der Vorlage wird als Vorschau gezeigt.",proDesign:"★ PRO-DESIGN",pvDesign:"das Design {d}",pvLang:"Überschriften auf {l}",pvAnd:" und ",pvText:"Sie sehen eine Vorschau von {what} (Teil von Pro). Schalten Sie Pro frei, um ohne Wasserzeichen zu drucken und zu teilen, oder wechseln Sie zur kostenlosen Version zurück.",pvMark:"Pro-Vorschau",printTitle:"Ihre Mappe nutzt Pro-Funktionen",pvGuest:"Nur Vorschau. Der Gastgeber kann den Guide nach dem Freischalten von Pro teilen.",pvMake:"Eigene erstellen",mPreview:"Vorschau",mEdit:"Bearbeiten"}
 };
 const U=(k,v)=>{let s=(UI[UI_LANG]&&UI[UI_LANG][k])||UI.en[k]||k;if(v)Object.keys(v).forEach(x=>s=s.replace("{"+x+"}",v[x]));return s};
 
@@ -3277,12 +3307,26 @@ function applyProUI(){
   $("#proState").style.display=pro?"inline-block":"none";
   $("#btnUpgrade").style.display=pro?"none":"";
   $("#starNote").style.display=pro?"none":"";
-  if(!pro){ if(!FREE_THEMES.includes(state.theme))state.theme="classic"; if(!FREE_LANGS.includes(state.lang))state.lang=FREE_LANGS[FREE_LANGS.length-1]; }
+  updatePv();
   // mark free options for this UI language
   document.querySelectorAll("#langSel option").forEach(o=>{if(FREE_LANGS.includes(o.value))o.textContent=o.textContent.replace(" ★","")});
 }
+/* Pro preview: free users may pick any design/language; it is watermarked until Pro is unlocked */
+const isPv=()=>!pro&&(!FREE_THEMES.includes(state.theme)||!FREE_LANGS.includes(state.lang));
+const optName=(sel,v)=>{const o=document.querySelector(`${sel} option[value="${v}"]`);return o?o.textContent.replace(" ★",""):v};
+function updatePv(){const on=isPv();$("#pvBar").classList.toggle("open",on);if(!on)return;const parts=[];
+  if(!FREE_THEMES.includes(state.theme))parts.push(U("pvDesign",{d:optName("#themeSel",state.theme)}));
+  if(!FREE_LANGS.includes(state.lang))parts.push(U("pvLang",{l:UI_LANG==="en"?LANG_NAMES[state.lang]||state.lang:optName("#langSel",state.lang)}));
+  $("#pvText").textContent=U("pvText",{what:parts.join(U("pvAnd"))})}
+function useFree(){if(!FREE_THEMES.includes(state.theme))state.theme="classic";if(!FREE_LANGS.includes(state.lang))state.lang=FREE_LANGS[FREE_LANGS.length-1];$("#themeSel").value=state.theme;$("#langSel").value=state.lang;updatePv();changed()}
+function buildStrip(){const strip=$("#dstrip");if(pro){strip.innerHTML="";return}
+  const opts=[...document.querySelectorAll("#themeSel option")].filter(o=>!FREE_THEMES.includes(o.value));
+  strip.innerHTML=opts.map(o=>{const st=Object.assign(clone(state),{theme:o.value});const cov=(renderBook(st,{}).match(/<section class="page cover"[\s\S]*?<\/section>/)||[""])[0].replace(/ id="pg-[^"]+"/g,"");
+    return `<button type="button" class="dthumb" data-design="${o.value}" title="${esc(optName("#themeSel",o.value))}"><div class="dt" aria-hidden="true"><div class="book paged t-${o.value}${state.paper==="letter"?" letter":""}">${cov}</div></div><small>${esc(optName("#themeSel",o.value))}</small></button>`}).join("");
+  requestAnimationFrame(()=>strip.querySelectorAll(".dthumb").forEach(t=>{const b=t.querySelector(".book");const w=b.scrollWidth||794;const z=(t.clientWidth-10)/w;b.style.zoom=z.toFixed(4);t.querySelector(".dt").style.height=Math.round(b.scrollHeight*z)+"px"}))}
 let lastFocus=null;
-function openPro(){lastFocus=document.activeElement;$("#proModal").classList.add("open");$("#licenseMsg").textContent="";setTimeout(()=>$("#buyLink").focus(),30)}
+const PRO_TITLE=document.getElementById("proTitle").textContent;
+function openPro(mode){lastFocus=document.activeElement;$("#proTitle").textContent=mode==="print"?U("printTitle"):PRO_TITLE;$("#printFree").style.display=mode==="print"?"":"none";$("#purchasedNote").style.display="none";buildStrip();$("#proModal").classList.add("open");$("#licenseMsg").textContent="";setTimeout(()=>$("#buyLink").focus(),30)}
 function closePro(){$("#proModal").classList.remove("open");if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 
 /* ---------- share link (whole guide encoded in URL fragment) ---------- */
@@ -3393,7 +3437,8 @@ async function render(){
   if(pro){try{const s=await buildShare();lastGuestQr=s.svg}catch(e){lastGuestQr=""}}
   const body=state.mode==="sign"?renderSign(state,{guestQr:lastGuestQr}):renderBook(state,{guestQr:lastGuestQr});
   book.innerHTML=`<div class="ruler" aria-hidden="true"></div>`+body;
-  setPageRule();fitZoom();markOverflow();
+  if(isPv())book.querySelectorAll(".page").forEach(pg=>{const m=document.createElement("div");m.className="pvmark";m.setAttribute("aria-hidden","true");m.textContent=U("pvMark");pg.appendChild(m)});
+  updatePv();setPageRule();fitZoom();markOverflow();
 }
 let saveT;
 function save(){try{localStorage.setItem(LS_STATE,JSON.stringify(state))}catch(e){toast(U("saveFail"))}}
@@ -3454,7 +3499,7 @@ $("#tplSel").onchange=e=>{const v=e.target.value;e.target.value="";if(v)applyTem
 function applyTemplate(v){
   if(v==="blank"){withUndo(U("cleared"),()=>{const k={theme:state.theme,lang:state.lang,paper:state.paper,mode:state.mode};state=Object.assign(blank(),k)});return}
   const tp=(TPL[state.lang]||TPL[UI_LANG]||TPL.en)[v];if(!tp)return;const meta=TPL_META[v]||{};
-  withUndo(U("tplApplied")+(meta.theme&&!pro&&!FREE_THEMES.includes(meta.theme)?" "+U("tplProDesign"):""),()=>{const s=clone(tp);state.welcome=s.welcome;state.rules=s.rules;state.amenities=s.amenities;state.goodToKnow=s.goodToKnow;state.howto=s.howto;state.checkout.steps=s.checkout;state.emergency.notes=s.emergencyNotes;state.signoff=s.signoff;if(pro&&meta.theme)state.theme=meta.theme;if(!state.emergency.number&&UI_LANG!=="en")state.emergency.number="112"});
+  withUndo(U("tplApplied")+(meta.theme&&!pro&&!FREE_THEMES.includes(meta.theme)?" "+U("tplProDesign"):""),()=>{const s=clone(tp);state.welcome=s.welcome;state.rules=s.rules;state.amenities=s.amenities;state.goodToKnow=s.goodToKnow;state.howto=s.howto;state.checkout.steps=s.checkout;state.emergency.notes=s.emergencyNotes;state.signoff=s.signoff;if(meta.theme)state.theme=meta.theme;if(!state.emergency.number&&UI_LANG!=="en")state.emergency.number="112"});
 }
 function tplLabel(v){const o=document.querySelector(`#tplSel option[value="${v}"]`);return o?o.textContent:v}
 function buildGallery(){
@@ -3478,8 +3523,8 @@ $("#coverInput").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=n
 $("#coverRemove").onclick=()=>{state.cover="";$("#coverInput").value="";changed()};
 
 /* theme / language with Pro gate */
-$("#themeSel").onchange=e=>{const v=e.target.value;if(!pro&&!FREE_THEMES.includes(v)){e.target.value=state.theme;openPro();return}state.theme=v;changed()};
-$("#langSel").onchange=e=>{const v=e.target.value;if(!pro&&!FREE_LANGS.includes(v)){e.target.value=state.lang;openPro();return}state.lang=v;changed()};
+$("#themeSel").onchange=e=>{state.theme=e.target.value;updatePv();changed()};
+$("#langSel").onchange=e=>{state.lang=e.target.value;updatePv();changed()};
 $("#paperSel").onchange=e=>{state.paper=e.target.value;changed()};
 $("#modeSel").onchange=e=>{state.mode=e.target.value;changed()};
 
@@ -3487,7 +3532,21 @@ $("#modeSel").onchange=e=>{state.mode=e.target.value;changed()};
 $("#btnDark").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme!=="dark";if(dark){r.dataset.theme="dark";try{localStorage.setItem("wbm_ui_theme","dark")}catch(e){}}else{delete r.dataset.theme;try{localStorage.removeItem("wbm_ui_theme")}catch(e){}}toast(U(dark?"themeDark":"themeLight"));darkLbl()};
 function darkLbl(){$("#btnDark").textContent=U(document.documentElement.dataset.theme==="dark"?"themeLight":"themeDark")}darkLbl();
 /* top buttons */
-$("#btnPrint").onclick=()=>{clearTimeout(rT);render().then(()=>window.print())};
+function doPrint(){clearTimeout(rT);render().then(()=>window.print())}
+$("#btnPrint").onclick=()=>{if(isPv()){openPro("print");return}doPrint()};
+$("#printFree").onclick=()=>{closePro();useFree();doPrint()};
+$("#pvBuy").onclick=()=>openPro();
+/* mobile: bottom bar to jump between the form and the preview */
+(function(){const bar=$("#mbar"),jump=$("#mJump");let inPreview=false;
+  const lbl=()=>{jump.textContent=U(inPreview?"mEdit":"mPreview")};lbl();
+  jump.onclick=()=>{const t=inPreview?$("#editor"):$("#main");window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-(getComputedStyle($(".topbar")).position==="sticky"?$(".topbar").offsetHeight:0),behavior:"smooth"})};
+  $("#mPrint").onclick=()=>$("#btnPrint").click();
+  if(!("IntersectionObserver" in window))return;
+  new IntersectionObserver(es=>es.forEach(e=>{inPreview=e.isIntersecting;lbl()}),{rootMargin:"-40% 0px -40% 0px"}).observe($("#main"));
+  const seo=$("#about");if(seo)new IntersectionObserver(es=>es.forEach(e=>bar.classList.toggle("hide",e.isIntersecting&&e.boundingClientRect.top<window.innerHeight*.6)),{threshold:[0,.1]}).observe(seo);
+})();$("#pvFree").onclick=useFree;
+$("#dstrip").addEventListener("click",e=>{const d=e.target.closest("[data-design]");if(!d)return;state.theme=d.dataset.design;$("#themeSel").value=state.theme;closePro();updatePv();changed();$("#main").scrollIntoView({behavior:"smooth",block:"start"})});
+$("#pvGuest").onclick=async()=>{const w=window.open("","_blank");const code=await encodeGuide(Object.assign(clone(state),{pv:1}));const url=baseUrl()+"#g="+code;if(w)w.location.href=url;else location.href=url};
 $("#btnExample").onclick=()=>withUndo(U("exampleLoaded"),()=>{const k={theme:state.theme,lang:state.lang,paper:state.paper,mode:state.mode};state=Object.assign(example(),k)});
 $("#btnExport").onclick=()=>{const b=new Blob([JSON.stringify(state,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=(state.property.name||"welcome-book").replace(/[^\w-]+/g,"-").toLowerCase()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 $("#btnImport").onclick=()=>$("#fileImport").click();
@@ -3525,6 +3584,7 @@ async function boot(){
       document.body.style.setProperty("--gbg",getComputedStyle(book).getPropertyValue("--bg"));
       const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=getComputedStyle(book).getPropertyValue("--bg").trim()||"#ffffff";
       guestScrollSpy();
+      if(st.pv){document.body.classList.add("pv");const bar=document.createElement("div");bar.className="pv-guest";bar.innerHTML=`${esc(U("pvGuest"))} <a href="${esc(baseUrl())}">${esc(U("pvMake"))}</a>`;document.body.appendChild(bar)}
       return;
     }catch(e){toast(U("broken"))}
   }
