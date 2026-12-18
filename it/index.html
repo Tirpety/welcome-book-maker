@@ -233,6 +233,16 @@ ol.steps li::before{content:"";position:absolute;left:0;top:.5em;width:18px;heig
 .sign .big{font-size:1.35em;font-weight:600;word-break:break-all}
 .sign .co{margin-top:12mm;font-size:1.1em}
 .backc .qrbox svg{width:40mm;height:40mm}
+.paged .page.tent{padding:0}
+.paged .tent-half{height:148.5mm;display:flex;align-items:center;justify-content:center;gap:12mm;padding:0 18mm;box-sizing:border-box;position:relative}
+.paged.letter .tent-half{height:5.5in}
+.tent-half.flip{transform:rotate(180deg)}
+.tent-half+.tent-half{border-top:1px dashed color-mix(in srgb,var(--muted) 45%,transparent)}
+.tent-half .qr svg{width:58mm;height:58mm;display:block;background:#fff;border-radius:8px;padding:6px}
+.tent-half .eyebrow{font-size:.85em;letter-spacing:.25em;text-transform:uppercase;color:var(--accent)}
+.tent-half .h1{font-size:2em;line-height:1.15;margin:4px 0 8mm}
+.tent-half .big{font-size:1.4em;font-weight:600;word-break:break-all}
+.tent-half .wmt{position:absolute;bottom:6mm;left:0;right:0;text-align:center;font-size:.7em;color:var(--muted)}
 .backc .who{margin-top:10mm}
 .letterpg .h1{font-family:var(--head);font-size:2.3em;line-height:1.15;margin:4px 0 2px;text-transform:var(--head-tt);letter-spacing:var(--head-ls)}
 .letterpg .eyebrow{font-size:.9em;letter-spacing:.25em;text-transform:uppercase;color:var(--accent)}
@@ -606,7 +616,7 @@ body.guest .t-lagoon .cover .orn{width:36px;height:36px;margin-bottom:16px}
       <span class="tg"><label for="paperSel">Carta</label>
       <select id="paperSel"><option value="a4">A4</option><option value="letter">US Letter</option></select></span>
       <span class="tg"><label for="modeSel">Stampa</label>
-      <select id="modeSel"><option value="book">Libro di benvenuto</option><option value="sign">Cartello Wi‑Fi (1 pagina)</option><option value="booklet">Libretto piegato ★</option><option value="letter">Lettera di benvenuto (1 pagina)</option></select></span>
+      <select id="modeSel"><option value="book">Libro di benvenuto</option><option value="sign">Cartello Wi‑Fi (1 pagina)</option><option value="tent">Cartoncino da tavolo Wi‑Fi (piegare a metà)</option><option value="booklet">Libretto piegato ★</option><option value="letter">Lettera di benvenuto (1 pagina)</option></select></span>
       <span style="font-size:12px;color:var(--ui-muted)" id="starNote">★ = Pro</span>
       <div style="flex:1"></div>
       <button class="btn small" id="btnUpgrade">Sblocca Pro</button>
@@ -3695,6 +3705,13 @@ function renderLetter(st){
   ${(()=>{const so=st.signoff||"",hn=p.hostName&&!so.includes(p.hostName)?p.hostName:"";return so||hn?`<p class="signoff">${so?nl(so):""}${so&&hn?"<br>":""}${hn?esc(hn):""}</p>`:""})()}
   </div>${footer(t,st,"")}</section>`;
 }
+function renderTent(st){
+  const t=L[st.lang]||L.en,p=st.property||{},w=st.wifi||{};
+  if(!w.ssid)return `<section class="page sign"><div class="content"><p class="muted">${esc(U("signNeedsWifi"))}</p></div></section>`;
+  const q=qrSvg(wifiString(w),"M");
+  const half=flip=>`<div class="tent-half${flip?" flip":""}">${q?`<div class="qr">${q}</div>`:""}<div><div class="eyebrow">${esc(t.welcomeTo)}</div><div class="h1">${esc(p.name||U("yourPlace"))}</div><div class="muted">${esc(t.network)}</div><div class="big">${esc(w.ssid)}</div>${w.password?`<div class="muted" style="margin-top:4mm">${esc(t.password)}</div><div class="big">${esc(w.password)}</div>`:""}<div class="muted" style="font-size:.8em;margin-top:5mm">${esc(t.scan)}</div></div>${!flip&&!pro?`<div class="wmt">${esc(t.made)} ${esc(CONFIG.BRAND)}</div>`:""}</div>`;
+  return `<section class="page tent" id="pg-tent">${half(true)}${half(false)}</section>`;
+}
 function renderBackCover(st,guestQr){
   const t=L[st.lang]||L.en,p=st.property||{};
   const host=p.hostName||p.hostPhone||p.hostEmail?`<div class="who"><div class="muted">${esc(t.yourHost)}</div>${p.hostName?`<div class="big">${esc(p.hostName)}</div>`:""}${p.hostPhone?`<div>${esc(p.hostPhone)}</div>`:""}${p.hostEmail?`<div>${esc(p.hostEmail)}</div>`:""}</div>`:"";
@@ -3725,7 +3742,7 @@ async function render(){
   const book=$("#book");
   const BK=state.mode==="booklet";book.className="book paged t-"+state.theme+(state.paper==="letter"?" letter":"")+(BK?" booklet":"");applyAccent(book,state);
   if(pro){try{const s=await buildShare();lastGuestQr=s.svg}catch(e){lastGuestQr=""}}
-  const body=state.mode==="sign"?renderSign(state,{guestQr:lastGuestQr}):state.mode==="letter"?renderLetter(state):renderBook(state,{guestQr:lastGuestQr});
+  const body=state.mode==="sign"?renderSign(state,{guestQr:lastGuestQr}):state.mode==="letter"?renderLetter(state):state.mode==="tent"?renderTent(state):renderBook(state,{guestQr:lastGuestQr});
   book.innerHTML=`<div class="ruler" aria-hidden="true"></div>`+body;
   if(isPv())book.querySelectorAll(".page").forEach(pg=>{const m=document.createElement("div");m.className="pvmark";m.setAttribute("aria-hidden","true");m.textContent=U("pvMark");pg.appendChild(m)});
   updatePv();setPageRule();fitZoom();markOverflow();if(BK)impose(book);accentUI();
