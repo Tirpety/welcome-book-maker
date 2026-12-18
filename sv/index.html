@@ -472,6 +472,93 @@ body.guest .t-lagoon .cover .orn{width:36px;height:36px;margin-bottom:16px}
   body.guest .mbar{display:none}
 }
 @media (max-width:600px){.topbar{position:static;flex-wrap:wrap;row-gap:8px;padding:8px 12px}.editor{top:0}.topbar .spacer{flex-basis:100%;height:0}.toolbar label{display:none}.row2{grid-template-columns:1fr}}
+/* ===== Site design (Dec 2026): paper tones, Newsreader headings, quieter controls ===== */
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-italic.woff2) format("woff2");font-weight:300 800;font-style:italic;font-display:swap}
+:root{--ui-bg:#f2f0ea;--ui-panel:#fbfaf7;--ui-card:#fff;--ui-field:#fff;--ui-soft:#eef2ee;--ui-soft-line:#d6e2da;--ui-ink:#1a1d1b;--ui-text:#353a36;--ui-muted:#686c66;--ui-line:#e3dfd5;--ui-hover:#c9c4b7;--radius:8px;--serif:"Newsreader",Georgia,"Times New Roman",serif}
+:root[data-theme=dark]{--ui-bg:#121513;--ui-panel:#181b19;--ui-card:#1e2220;--ui-field:#161917;--ui-line:#2d322f;--ui-hover:#4a514c}
+body{-webkit-font-smoothing:antialiased}
+
+.logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ui-ink);font-family:"Newsreader",Georgia,"Times New Roman",serif;font-size:20px;font-weight:560;letter-spacing:-.005em;white-space:nowrap}
+.logo .mark{flex:none;width:28px;height:28px}
+:root[data-theme=dark] .logo .mark{--mark:#4a9a84;--mark-back:#2b3d36}
+details.lang{position:relative}
+details.lang>summary{list-style:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;user-select:none;font-size:14px;color:var(--ui-text);padding:6px 10px;border:1px solid var(--ui-line);border-radius:6px;background:var(--ui-card);line-height:1.2}
+details.lang>summary::-webkit-details-marker{display:none}
+details.lang>summary:hover{border-color:var(--ui-hover);color:var(--ui-ink)}
+details.lang>summary .chev{transition:transform .15s;opacity:.7}
+details.lang[open]>summary .chev{transform:rotate(180deg)}
+details.lang .lang-code{display:none;font-weight:600;letter-spacing:.04em;font-size:12.5px}
+.lang-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:200px;background:var(--ui-card);border:1px solid var(--ui-line);border-radius:8px;box-shadow:0 10px 30px rgba(20,24,22,.12),0 1px 3px rgba(20,24,22,.06);padding:6px}
+.lang-pop .lang-h{margin:4px 10px 4px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ui-muted)}
+.lang-pop ul{list-style:none;margin:0;padding:0}
+.lang-pop a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 10px;border-radius:5px;color:var(--ui-ink);text-decoration:none;font-size:15px}
+.lang-pop a:hover,.lang-pop a:focus-visible{background:var(--ui-soft)}
+.lang-pop a small{font-size:11.5px;letter-spacing:.06em;color:var(--ui-muted)}
+.lang-pop a[aria-current]{font-weight:600}.lang-pop a[aria-current] svg{color:var(--ui-accent)}
+footer.site{border-top:1px solid var(--ui-line);background:var(--ui-panel);color:var(--ui-muted);font-size:14.5px;line-height:1.5;padding:44px 24px 28px;text-align:left}
+footer.site .foot-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+footer.site .foot-brand p{margin:12px 0 0;max-width:34ch}
+footer.site h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ui-ink);margin:4px 0 12px;padding:0;border:0}
+footer.site ul{list-style:none;margin:0;padding:0}footer.site li{margin:0 0 8px}
+footer.site a{color:var(--ui-muted);text-decoration:none;margin:0}footer.site a:hover{color:var(--ui-ink);text-decoration:underline;text-underline-offset:3px}
+footer.site a[aria-current]{color:var(--ui-ink)}
+footer.site .logo{color:var(--ui-ink)}footer.site .logo:hover{text-decoration:none}
+footer.site .foot-small{max-width:1080px;margin:36px auto 0;padding-top:18px;border-top:1px solid var(--ui-line);font-size:13px}
+@media (max-width:760px){footer.site .foot-in{grid-template-columns:1fr 1fr;gap:28px 20px}footer.site .foot-brand{grid-column:1/-1}}
+@media print{footer.site,details.lang{display:none!important}}
+.topbar{gap:12px;padding:10px 20px}
+.topbar .logo{font-size:19px}
+.topnav{gap:18px;margin-left:14px}.topnav a{margin:0;font-size:14.5px;color:var(--ui-text)}
+.btn{border-radius:6px;font-weight:500;font-size:14.5px;padding:7px 13px;transition:border-color .12s,background .12s}
+.btn.small{font-size:13px;padding:4px 10px}
+.btn.ghost:hover{background:var(--ui-soft);border-color:transparent}
+.btn.icon{padding:6px;line-height:0;color:var(--ui-text)}
+#btnDark .i-sun,:root[data-theme=dark] #btnDark .i-moon{display:none}:root[data-theme=dark] #btnDark .i-sun{display:inline}
+.pro-badge{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:700;font-size:10px;letter-spacing:.07em;padding:2px 5px;border-radius:4px;background:#efe3bf;color:#5a4206}
+.layout{min-height:calc(100vh - 57px)}
+.editor{padding:20px 20px 60px;max-height:calc(100vh - 57px);top:57px}
+.app-h1{font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.15;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+.prop-row,.tpl-row{font-size:13.5px}
+.tpl-row{background:var(--ui-card);border:1px solid var(--ui-line);border-radius:var(--radius);padding:10px 12px}
+.toolbar select,.tpl-row select,.prop-row select,.field select{-webkit-appearance:none;appearance:none;border:1px solid var(--ui-line);border-radius:6px;padding:7px 30px 7px 10px;background:var(--ui-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23686c66' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center/10px;color:var(--ui-ink);cursor:pointer}
+.toolbar select:hover,.tpl-row select:hover,.prop-row select:hover,.field select:hover{border-color:var(--ui-hover)}
+.toolbar{gap:10px 14px}.toolbar label{font-size:12.5px;letter-spacing:.01em}
+details.sec{border-radius:var(--radius);box-shadow:0 1px 2px rgba(26,29,27,.03)}
+details.sec>summary{padding:13px 16px;font-size:15px}
+details.sec>summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--ui-muted);border-bottom:1.5px solid var(--ui-muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+details.sec[open]>summary::after{content:"";transform:rotate(-135deg) translate(-2px,-2px)}
+.sec-body{padding:0 16px 16px}
+.field>span{font-size:12.5px;font-weight:500;color:var(--ui-text);margin-bottom:5px}
+.field input,.field textarea,.field select{border-radius:6px;padding:9px 11px}
+.field input:focus,.field textarea:focus,.field select:focus{outline:3px solid color-mix(in srgb,var(--ui-accent) 18%,transparent);outline-offset:0;border-color:var(--ui-accent)}
+.field input[type=file]{padding:6px;font-size:13.5px;color:var(--ui-muted)}
+input[type=file]::file-selector-button{font:500 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;border:1px solid var(--ui-line);background:var(--ui-panel);color:var(--ui-ink);border-radius:5px;padding:7px 11px;margin-right:10px;cursor:pointer}
+input[type=file]::file-selector-button:hover{border-color:var(--ui-hover)}
+.item-card{border-style:solid;border-radius:6px;background:var(--ui-panel)}
+.preview-wrap{padding:26px 28px}
+.modal{border-radius:10px;padding:26px}.modal h2{font-family:var(--serif);font-weight:500;font-size:26px;letter-spacing:-.01em}
+.modal .price{font-family:var(--serif);font-weight:500;font-size:34px}
+.tcard{border-radius:8px}.tcard h3{font-family:var(--serif);font-weight:500;font-size:19px}.tthumb{border-radius:6px}
+.share-panel,.pv-bar,.bk-note{border-radius:8px}
+.toast{border-radius:6px;background:#1a1d1b;font-size:14px}
+.seo{max-width:960px;padding:64px 28px 72px;font-size:16px;line-height:1.65}
+.seo h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.4vw,34px);line-height:1.15;letter-spacing:-.012em;color:var(--ui-ink);margin:64px 0 14px;text-wrap:balance}
+.seo>h2:first-child,.seo>:first-child{margin-top:0}
+.seo h3{font-size:16px;color:var(--ui-ink)}
+.feat{gap:0 32px;border-top:1px solid var(--ui-ink);margin-top:20px}
+.feat li{background:none;border:0;border-bottom:1px solid var(--ui-line);border-radius:0;padding:16px 0;font-size:15px;color:var(--ui-muted)}
+.feat b{font-family:var(--serif);font-weight:500;font-size:19px;color:var(--ui-ink);margin-bottom:3px}
+.tiers{gap:20px;margin-top:20px}
+.tier{border-radius:10px;padding:22px 24px}.tier h3{font-family:var(--serif);font-weight:500;font-size:24px;margin-bottom:8px}
+.tier:last-child{border-color:var(--ui-accent);box-shadow:0 0 0 1px var(--ui-accent)}
+.tier ul{padding-left:18px}.tier li{margin:5px 0}
+.cmp{background:none;border-radius:0;font-size:15px}.cmp thead th{background:none;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ui-muted);font-weight:600;border-bottom:1px solid var(--ui-ink)}
+.cmp th,.cmp td{padding:11px 14px 11px 0}
+.faq-q{margin-top:26px}
+.guides-list{list-style:none;padding:0;column-gap:32px;border-top:1px solid var(--ui-ink)}.guides-list li{margin:0;padding:8px 0;border-bottom:1px solid var(--ui-line)}
+.guides-list a{color:var(--ui-ink);text-decoration:none}.guides-list a:hover{color:var(--ui-accent);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){.topbar .hide-sm{display:none}.editor{max-height:none}.preview-wrap{padding:16px}}
+@media (max-width:600px){.topbar{display:grid;grid-template-columns:auto 1fr auto auto;row-gap:10px;padding:10px 14px}.topbar .spacer{display:none}#btnShare{grid-column:1/-1;width:100%}.topbar #btnPrint{display:none}details.lang .lang-name{display:none}details.lang .lang-code{display:inline}.topbar details.lang{grid-column:3}.topbar #btnDark{grid-column:4}.app-h1{font-size:23px}.seo{padding:44px 18px 56px}}
 @media print{
   body{background:#fff}
   .topbar,.editor,.toolbar,.seo,footer.site,.share-panel,.toast,.modal-bg,.guest-nav,.no-print,.skip,.mbar,.pv-bar,.pv-guest{display:none!important}
@@ -492,11 +579,12 @@ body.guest .t-lagoon .cover .orn{width:36px;height:36px;margin-bottom:16px}
 <body>
 <a class="skip" href="#editor">Hoppa till formuläret</a>
 <header class="topbar">
-  <a class="logo" href="../"><span class="logo-mark" aria-hidden="true">✦</span><span id="brandName">Welcome Book Maker</span></a>
+  <a class="logo" href="../"><svg class="mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="10" y="3" width="18" height="24" rx="2.5" fill="var(--mark-back,#cfe0d8)"/><rect x="4" y="5.5" width="18.5" height="24" rx="2.5" fill="var(--mark,#2f6f5e)"/><path d="M8.6 18.4 13.25 13.9 17.9 18.4M10 17.1V23.4H16.5V17.1" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="brandName">Welcome Book Maker</span></a>
   <span class="pro-badge" id="proState" style="display:none">PRO</span>
-  <nav class="topnav hide-sm"><a href="../sv/valkomstbok-uthyrning.html">Guider</a> <a href="#pricing">Pris</a> <select class="langsel" aria-label="Language" onchange="location.href=this.value"><option value=".././" lang="en">English</option><option value="../sv/" lang="sv" selected>Svenska</option><option value="../de/" lang="de">Deutsch</option><option value="../fr/" lang="fr">Français</option><option value="../es/" lang="es">Español</option><option value="../it/" lang="it">Italiano</option></select></nav>
+  <nav class="topnav hide-sm"><a href="../sv/valkomstbok-uthyrning.html">Guider</a> <a href="#pricing">Pris</a></nav>
   <div class="spacer"></div>
-  <button class="btn ghost small" id="btnDark" type="button" title="Ljust / mörkt läge" aria-label="Ljust / mörkt läge">Dark mode</button>
+  <details class="lang"><summary aria-label="Språk: Svenska"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="7.6"/><ellipse cx="10" cy="10" rx="3.3" ry="7.6"/><path d="M2.6 7.6h14.8M2.6 12.4h14.8"/></g></svg><span class="lang-name">Svenska</span><span class="lang-code">SV</span><svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="lang-pop"><p class="lang-h">Språk</p><ul><li><a href="../" lang="en" hreflang="en"><span>English</span><small>EN</small></a></li><li><a href="../sv/" lang="sv" hreflang="sv" aria-current="page"><span>Svenska</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="../de/" lang="de" hreflang="de"><span>Deutsch</span><small>DE</small></a></li><li><a href="../fr/" lang="fr" hreflang="fr"><span>Français</span><small>FR</small></a></li><li><a href="../es/" lang="es" hreflang="es"><span>Español</span><small>ES</small></a></li><li><a href="../it/" lang="it" hreflang="it"><span>Italiano</span><small>IT</small></a></li></ul></div></details>
+  <button class="btn ghost icon" id="btnDark" type="button" title="Ljust / mörkt läge" aria-label="Ljust / mörkt läge"><svg class="i-moon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M15.8 12.6A6.6 6.6 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></button>
   <button class="btn ghost small hide-sm" id="btnExample" title="Fyll i formuläret med ett exempelboende">Visa exempel</button>
   <button class="btn small hide-sm" id="btnExport" title="Ladda ner dina uppgifter som en fil">Spara fil</button>
   <button class="btn small hide-sm" id="btnImport" title="Öppna en sparad fil">Öppna fil</button>
@@ -743,10 +831,12 @@ body.guest .t-lagoon .cover .orn{width:36px;height:36px;margin-bottom:16px}
     <li><a href="../guides/" hreflang="en" lang="en">Guides in English</a></li>
   </ul>
 </section>
-<footer class="site">
-  <a href="../sv/valkomstbok-uthyrning.html">Guider</a> · <a href="../sv/stugparm-mall.html">Stugpärm</a> · <a href="../sv/wifi-qr-kod.html">Wi‑Fi-QR-kod</a> · <a href="../" hreflang="en" lang="en">English</a> · <a href="../de/" hreflang="de" lang="de">Deutsch</a> · <a href="../privacy.html">Integritet (engelska)</a> · <a href="../terms.html">Villkor &amp; återbetalning (engelska)</a> · <a href="../contact.html">Kontakt</a><br>
-  © 2026 Welcome Book Maker · Gjord för små uthyrare · Ingen spårning, inga kakor
-</footer>
+<footer class="site"><div class="foot-in">
+<div class="foot-brand"><a class="logo" href="../sv/"><svg class="mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="10" y="3" width="18" height="24" rx="2.5" fill="var(--mark-back,#cfe0d8)"/><rect x="4" y="5.5" width="18.5" height="24" rx="2.5" fill="var(--mark,#2f6f5e)"/><path d="M8.6 18.4 13.25 13.9 17.9 18.4M10 17.1V23.4H16.5V17.1" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Welcome Book Maker</span></a><p>Välkomstböcker att skriva ut och gästguider i mobilen för stugor och lägenheter som hyrs ut. Betala en gång, inget konto.</p></div>
+<nav class="foot-col" aria-label="Guider"><h2>Guider</h2><ul><li><a href="../sv/valkomstbok-uthyrning.html">Välkomstbok</a></li><li><a href="../sv/stugparm-mall.html">Stugpärm</a></li><li><a href="../sv/husregler-uthyrning.html">Husregler</a></li><li><a href="../sv/meddelanden-till-gaster.html">Meddelanden</a></li><li><a href="../sv/utcheckning-stadlista.html">Städlista</a></li><li><a href="../sv/wifi-qr-kod.html">Wi‑Fi-QR-kod</a></li></ul></nav>
+<nav class="foot-col" aria-label="Om sajten"><h2>Om sajten</h2><ul><li><a href="../privacy.html">Integritet</a></li><li><a href="../terms.html">Villkor</a></li><li><a href="../contact.html">Kontakt</a></li></ul></nav>
+<nav class="foot-col" aria-label="Språk"><h2>Språk</h2><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../sv/" lang="sv" hreflang="sv" aria-current="page">Svenska</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../it/" lang="it" hreflang="it">Italiano</a></li></ul></nav>
+</div><p class="foot-small">© 2026 Welcome Book Maker · Gjord för små uthyrare · Ingen spårning, inga kakor</p></footer>
 <!--/SEO-->
 
 <div class="modal-bg" id="tplModal" role="dialog" aria-modal="true" aria-labelledby="tplTitle">
@@ -3914,7 +4004,7 @@ $("#propSel").onchange=e=>{const v=e.target.value;e.target.value="cur";if(v==="c
 
 /* light / dark mode: light by default, dark only when the visitor picks it (remembered) */
 $("#btnDark").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme!=="dark";if(dark){r.dataset.theme="dark";try{localStorage.setItem("wbm_ui_theme","dark")}catch(e){}}else{delete r.dataset.theme;try{localStorage.removeItem("wbm_ui_theme")}catch(e){}}toast(U(dark?"themeDark":"themeLight"));darkLbl()};
-function darkLbl(){$("#btnDark").textContent=U(document.documentElement.dataset.theme==="dark"?"themeLight":"themeDark")}darkLbl();
+function darkLbl(){const b=$("#btnDark"),l=U(document.documentElement.dataset.theme==="dark"?"themeLight":"themeDark");b.title=l;b.setAttribute("aria-label",l)}darkLbl();
 /* top buttons */
 function doPrint(){clearTimeout(rT);render().then(()=>window.print())}
 $("#btnPrint").onclick=()=>{if(isPv()){openPro("print");return}doPrint()};
@@ -3984,5 +4074,6 @@ boot();
 if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>{navigator.serviceWorker.register("../sw.js").catch(()=>{})})}
 })();
 </script>
+<script>(()=>{const q=()=>document.querySelectorAll("details.lang[open]");document.addEventListener("click",e=>q().forEach(d=>{if(!d.contains(e.target))d.open=false}));document.addEventListener("keydown",e=>{if(e.key==="Escape")q().forEach(d=>{d.open=false;d.querySelector("summary").focus()})})})();</script>
 </body>
 </html>
