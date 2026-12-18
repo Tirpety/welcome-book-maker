@@ -1,0 +1,19 @@
+# Fails if a page's Content-Security-Policy <meta> tag is missing or out of date.
+# The tag holds hashes of each page's inline scripts, so any edit to an inline script needs
+#   node .github/scripts/csp.js .
+# before pushing, or that script will be blocked in browsers.
+name: CSP check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node .github/scripts/csp.js . --check

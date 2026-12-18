@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qW/S1pNauyfeSRh3t7Ss3nLi5vgoiFPhx7bIg+RHAVY=' 'sha256-SRRm4lqEKisMch5k06ohMq6+2hxJ1GiCbAcVQsSR+0s=' 'sha256-xDqpWerXtGVoPiSq3DcBWRaIf8+7p/y0/qMQiqCpmq8=' 'sha256-MhcduY7aXBOxD/lucPOwAdwbzwQUVIejXeBD1IjJ6xg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.polar.sh; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--HEAD-->
 <title>Libro di benvenuto gratis – modello per Airbnb e case vacanza</title>
@@ -3646,7 +3647,7 @@ function example(){return Object.assign(blank(),(EXAMPLES[UI_LANG]||EXAMPLES.en)
 let state;
 try{state=JSON.parse(localStorage.getItem(LS_STATE)||"null");}catch(e){state=null}
 if(!state){state=example();}
-state=Object.assign(blank(),state);
+state=fill(state);
 
 /* ---------- helpers ---------- */
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -3723,7 +3724,7 @@ function prune(o){ // drop empty strings/arrays/objects to keep links short
 async function encodeGuide(st){const c=clone(st);delete c.cover;delete c.logo;delete c.paper;delete c.mode;delete c.letter;if(Array.isArray(c.howto))c.howto=c.howto.map(x=>{const y=Object.assign({},x);delete y.photo;return y});const raw=new TextEncoder().encode(JSON.stringify(prune(c)||{}));
   if(typeof CompressionStream==="function"){return "z"+b64url(await pipe(raw,new CompressionStream("deflate-raw")))}return "j"+b64url(raw)}
 async function decodeGuide(s){const kind=s[0],b=unb64url(s.slice(1));const raw=kind==="z"?await pipe(b,new DecompressionStream("deflate-raw")):b;return JSON.parse(new TextDecoder().decode(raw))}
-function fill(st){const b=blank();const r=Object.assign(b,st);["property","checkin","getting","checkout","wifi","emergency","letter"].forEach(k=>{r[k]=Object.assign(blank()[k],st&&st[k]||{})});["rules","amenities","howto","places"].forEach(k=>{if(!Array.isArray(r[k]))r[k]=[]});if(!Array.isArray(r.checkout.steps))r.checkout.steps=[];return r}
+function fill(st){st=JSON.parse(JSON.stringify(st&&typeof st==="object"?st:{}),(k,v)=>k==="__proto__"||k==="constructor"||k==="prototype"?undefined:v);const b=blank();const r=Object.assign(b,st);["property","checkin","getting","checkout","wifi","emergency","letter"].forEach(k=>{r[k]=Object.assign(blank()[k],st&&st[k]||{})});["rules","amenities","howto","places"].forEach(k=>{if(!Array.isArray(r[k]))r[k]=[]});if(!Array.isArray(r.checkout.steps))r.checkout.steps=[];const okImg=s=>typeof s==="string"&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(s);["cover","logo"].forEach(k=>{if(r[k]&&!okImg(r[k]))r[k]=""});r.howto=r.howto.filter(x=>x&&typeof x==="object");r.howto.forEach(x=>{if(x.photo&&!okImg(x.photo))delete x.photo});if(typeof r.lang!=="string"||!Object.prototype.hasOwnProperty.call(L,r.lang))r.lang=blank().lang;return r}
 function baseUrl(){return location.href.split("#")[0].split("?")[0]}
 async function buildShare(){
   const code=await encodeGuide(state);const url=baseUrl()+"#g="+code;
@@ -3751,7 +3752,7 @@ function renderBook(st,opts){
   const parts={};const addPage=(id,html,cls)=>{if(html)parts[id]={html,cls}};
   const h1tag=G?"h1":"div";
   // cover
-  const photo=st.cover&&!G?`<div class="photo has" style="background-image:url('${st.cover}')"></div>`:`<div class="photo empty" aria-hidden="true"></div>`;
+  const photo=st.cover&&!G?`<div class="photo has" style="background-image:url('${esc(st.cover)}')"></div>`:`<div class="photo empty" aria-hidden="true"></div>`;
   const addrHtml=p.address?`<div class="addr">${esc(p.address)}${G?`<br><a class="maplink" href="${esc(mapUrl(p.address))}" target="_blank" rel="noopener">${esc(t.openMaps)}</a>`:""}</div>`:"";
   pages.push(`<section class="page cover" id="pg-cover">${photo}<div class="inner">${st.logo&&!G?`<img class="logo" src="${esc(st.logo)}" alt="">`:""}<div class="eyebrow">${esc(t.welcomeTo)}</div><div class="orn" aria-hidden="true"></div><${h1tag} class="h1">${esc(p.name||U("yourPlace"))}</${h1tag}>${p.tagline?`<p class="tag">${esc(p.tagline)}</p>`:""}${addrHtml}</div>${footer(t,st,n++)}</section>`);
   // welcome + host + wifi
