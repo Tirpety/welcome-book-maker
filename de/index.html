@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qW/S1pNauyfeSRh3t7Ss3nLi5vgoiFPhx7bIg+RHAVY=' 'sha256-SRRm4lqEKisMch5k06ohMq6+2hxJ1GiCbAcVQsSR+0s=' 'sha256-mxlrw8yckvV0ZupAOK3Hg9pVSMwzXNujQCPaU17DnIQ=' 'sha256-MhcduY7aXBOxD/lucPOwAdwbzwQUVIejXeBD1IjJ6xg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.polar.sh; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qW/S1pNauyfeSRh3t7Ss3nLi5vgoiFPhx7bIg+RHAVY=' 'sha256-SRRm4lqEKisMch5k06ohMq6+2hxJ1GiCbAcVQsSR+0s=' 'sha256-p3WGoGIomE35IDFj7I8O6QEVm/2FU6Fz0WdxwMcc4Yc=' 'sha256-MhcduY7aXBOxD/lucPOwAdwbzwQUVIejXeBD1IjJ6xg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.polar.sh; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--HEAD-->
 <title>Gästemappe Vorlage – Ferienwohnung &amp; Ferienhaus kostenlos</title>
@@ -251,7 +251,7 @@ body.guest .howto .hph{width:42%;max-height:none}
 .paged.letter .guestqr{margin-top:10px;padding:10px 14px}
 .paged.letter .guestqr svg{width:34mm;height:34mm}
 .emerg{font-size:2em;font-weight:700;color:var(--accent);line-height:1}
-.signoff{font-family:var(--head);font-style:italic;font-size:1.15em;margin-top:16px}
+.signoff{font-family:var(--head);font-style:italic;font-size:1.15em;margin-top:1.6em}
 .maplink{font-size:.87em}
 .copybtn{display:none}
 .hostbox{display:flex;gap:16px;align-items:center}.hostbox .kv{flex:1}.hostbox img{width:25mm;height:25mm;object-fit:cover;border-radius:50%;flex:none}
@@ -279,6 +279,14 @@ ul.dots{margin:0 0 .7em;padding-left:1.2em}ul.dots li{margin:.2em 0;break-inside
 .poster .emerg{font-size:4.2em;margin:.05em 0 .1em}
 .poster .sos{text-align:center}
 .poster .kv{margin-top:1.2em}
+.k-summary .wifi .qr svg{width:7.6em;height:7.6em}.k-summary .wp{margin-top:.5em}.k-summary ul.rules li{padding-top:.4em;padding-bottom:.4em}.k-summary.poster ul.rules li::before{top:.98em}
+.gbk .content{display:flex;flex-direction:column;gap:9mm}
+.gbe i{display:block;height:9.5mm;border-bottom:1px solid color-mix(in srgb,var(--muted) 55%,transparent)}
+.gbh{display:grid;grid-template-columns:1.4fr 1.2fr .8fr;gap:6mm}.gbh div{display:flex;align-items:flex-end;gap:2mm}.gbh b{font-size:.85em;color:var(--accent);white-space:nowrap}.gbh i{flex:1;height:8mm}
+.gbq{color:var(--muted);font-size:.85em;margin-top:4mm}
+.page ul.tocl{list-style:none;margin:0;padding:0}.tocl li{display:flex;align-items:baseline;gap:.6em;padding:.5em 0;font-size:1.1em;margin:0}.tocl li::before{content:none!important}.tocl i{flex:1;border-bottom:1px dotted var(--muted)}.tocl b{font-weight:600;color:var(--accent)}
+.paged.book .toc h2{counter-increment:none}.t-nordic .toc h2::before,.t-alpine .toc h2::before{content:none!important}
+.paged.t-lagoon .cover .pfoot>span:first-child{display:none}
 .paged.sz-l .page:not(.cover):not(.poster):not(.sign):not(.tent){font-size:13.8pt}
 .paged.sz-s .page:not(.cover):not(.poster):not(.sign):not(.tent){font-size:10.6pt}
 body.guest .sz-l .page{font-size:18px}
@@ -802,6 +810,7 @@ input[type=file]::file-selector-button:hover{border-color:var(--ui-hover)}
     <details class="sec"><summary>Aufbau der Mappe</summary><div class="sec-body">
       <p class="hint">Wählen Sie, welche Seiten in die Mappe kommen und in welcher Reihenfolge. Das Titelblatt steht immer vorn.</p>
       <div id="layoutList"></div>
+      <label class="check"><input type="checkbox" id="tocOn"><span>Inhaltsseite mit Seitenzahlen hinzufügen</span></label>
     </div></details>
 
     <div class="backup">
@@ -845,7 +854,7 @@ input[type=file]::file-selector-button:hover{border-color:var(--ui-hover)}
       <span class="tg"><label for="sizeSel">Schriftgröße</label>
       <select id="sizeSel"><option value="s">Klein</option><option value="">Normal</option><option value="l">Groß</option></select></span>
       <span class="tg"><label for="modeSel">Druck</label>
-      <select id="modeSel"><option value="book">Gästemappe</option><option value="sign">WLAN-Schild (1 Seite)</option><option value="tent">WLAN-Tischaufsteller (in der Mitte falten)</option><option value="rules">Hausregeln als Aushang (1 Seite)</option><option value="checkout">Abreise-Checkliste (1 Seite)</option><option value="sos">Notfallblatt (1 Seite)</option><option value="booklet">Gefaltetes Heft ★</option><option value="letter">Willkommensbrief (1 Seite)</option></select></span>
+      <select id="modeSel"><option value="book">Gästemappe</option><option value="sign">WLAN-Schild (1 Seite)</option><option value="tent">WLAN-Tischaufsteller (in der Mitte falten)</option><option value="rules">Hausregeln als Aushang (1 Seite)</option><option value="checkout">Abreise-Checkliste (1 Seite)</option><option value="sos">Notfallblatt (1 Seite)</option><option value="summary">Übersicht für den Kühlschrank (1 Seite)</option><option value="gbook">Gästebuch zum Hineinschreiben (5 Seiten)</option><option value="booklet">Gefaltetes Heft ★</option><option value="letter">Willkommensbrief (1 Seite)</option></select></span>
       <span style="font-size:12px;color:var(--ui-muted)" id="starNote">★ = Pro</span>
       <div style="flex:1"></div>
       <button class="btn small" id="btnUpgrade">Pro freischalten</button>
@@ -894,7 +903,7 @@ input[type=file]::file-selector-button:hover{border-color:var(--ui-hover)}
 
   <h2 id="pricing">Kostenlos oder Pro</h2>
   <div class="tiers">
-    <div class="tier"><h3>Kostenlos</h3><ul><li>Unbegrenzt viele Gästemappen, alle Abschnitte</li><li>12 Vorlagen</li><li>Klassisches Design, Deutsch und Englisch</li><li>WLAN-QR-Code und WLAN-Schild</li><li>Drucken oder als PDF speichern (A4 oder US Letter)</li><li>Funktioniert offline, kein Konto</li></ul></div>
+    <div class="tier"><h3>Kostenlos</h3><ul><li>Unbegrenzt viele Gästemappen, alle Abschnitte</li><li>12 Vorlagen</li><li>Klassisches Design, Deutsch und Englisch</li><li>WLAN-QR-Code, Aushänge, Übersicht für den Kühlschrank und Gästebuch</li><li>Drucken oder als PDF speichern (A4 oder US Letter)</li><li>Funktioniert offline, kein Konto</li></ul></div>
     <div class="tier"><h3>Pro <span class="pro-badge">EINMALIG 9 €</span></h3><ul><li><b>Ein Guide auf den Handys Ihrer Gäste.</b> Per Link oder ausgedrucktem QR-Code.</li><li><b>Ihre Mappe in 9 weiteren Sprachen.</b> Überschriften und Ihre eigenen Texte, zum Beispiel auf Niederländisch oder Französisch.</li><li><b>8 weitere Designs,</b> dazu eigene Farbe und eigenes Logo.</li><li><b>Ein gefaltetes Heft</b> zum Drucken und Heften, ohne „Erstellt mit“-Zeile.</li><li><b>Alle Ihre Unterkünfte</b> mit einer Zahlung.</li></ul><button class="btn primary" id="btnUpgrade2">Pro freischalten – <span class="priceLbl">€9</span></button></div>
   </div>
   <div class="strip-sec" id="stripSec"><h3>Die Pro-Designs an Ihrer eigenen Mappe</h3><div class="dstrip" id="dstrip2"></div></div>
@@ -940,6 +949,7 @@ input[type=file]::file-selector-button:hover{border-color:var(--ui-hover)}
     <li><a href="../de/mietvertrag-ferienwohnung.html">Mietvertrag für Ferienwohnung und Ferienhaus</a></li>
     <li><a href="../de/schilder-ferienwohnung.html">Schilder für die Ferienwohnung zum Ausdrucken</a></li>
     <li><a href="../de/bedienungsanleitungen-ferienwohnung.html">Kurze Geräte-Anleitungen für Ihre Gäste</a></li>
+    <li><a href="../de/gaeste-bewerten-beispiele.html">Gäste bewerten und auf Bewertungen antworten</a></li>
     <li><a href="../guides/" hreflang="en" lang="en">Guides auf Englisch</a></li>
     <li><a href="../de/hausordnung-ferienwohnung.html">Hausordnung Ferienwohnung: Vorlage zum Ausdrucken</a></li>
     <li><a href="../de/checkliste-abreise-ferienwohnung.html">Checkliste für die Abreise</a></li>
@@ -3358,6 +3368,20 @@ const L = {
  fi:{call:"Soita",shareMsg:"Hei! Tässä on kohteen {n} vierasopas: saapuminen, Wi‑Fi, talon säännöt ja suosikkipaikkamme lähellä.",scanMore:"Skannaa ja lue lisää",more:"Katso lisää",address:"Osoite",welcome:"Tervetuloa",welcomeTo:"Tervetuloa",yourHost:"Isäntäsi",arrival:"Saapuminen",checkin:"Sisäänkirjautuminen",from:"Alkaen",checkout:"Uloskirjautuminen",by:"Viimeistään",getIn:"Näin pääset sisään",parking:"Pysäköinti",wifi:"Wi‑Fi",network:"Verkko",password:"Salasana",scan:"Skannaa puhelimen kameralla yhdistääksesi",rules:"Talon säännöt",howto:"Näin kaikki toimii",places:"Paikalliset suosikit",emergency:"Hätätilanteet",emergencyNo:"Hätänumero",hospital:"Lähin sairaala",host:"Isäntä",phone:"Puhelin",email:"Sähköposti",before:"Ennen lähtöä",guide:"Avaa opas puhelimessa",map:"Kartta",cats:{eat:"Syö",drink:"Juo",see:"Nähtävää",shop:"Ostokset",essentials:"Tärkeät",other:"Muuta"},made:"Tehty työkalulla",gettingHere:"Saapumisohjeet",directions:"Reittiohjeet",transport:"Julkinen liikenne",amenities:"Mitä tarjoamme",goodToKnow:"Hyvä tietää",openMaps:"Avaa kartalla",copy:"Kopioi salasana",copied:"Kopioitu!",scanGuide:"Skannaa vierasopas",house:"Talo",dear:"Hei {n}!",yourStay:"Majoituksesi"},
  pt:{call:"Ligar",shareMsg:"Olá! Aqui está o guia de {n}: chegada, Wi‑Fi, regras da casa e os nossos sítios favoritos por perto.",scanMore:"Digitalize para saber mais",more:"Ver mais",address:"Morada",welcome:"Bem-vindos",welcomeTo:"Bem-vindos a",yourHost:"O seu anfitrião",arrival:"Chegada",checkin:"Check-in",from:"A partir das",checkout:"Check-out",by:"Até às",getIn:"Como entrar",parking:"Estacionamento",wifi:"Wi‑Fi",network:"Rede",password:"Palavra-passe",scan:"Aponte a câmara do telemóvel para ligar",rules:"Regras da casa",howto:"Como funciona tudo",places:"Os nossos favoritos",emergency:"Emergência",emergencyNo:"Número de emergência",hospital:"Hospital mais próximo",host:"Anfitrião",phone:"Telefone",email:"E-mail",before:"Antes de sair",guide:"Abra este guia no telemóvel",map:"Mapa",cats:{eat:"Comer",drink:"Beber",see:"Ver e fazer",shop:"Compras",essentials:"Essenciais",other:"Outros"},made:"Feito com",gettingHere:"Como chegar",directions:"Indicações",transport:"Transportes públicos",amenities:"O que oferecemos",goodToKnow:"Bom saber",openMaps:"Abrir no Mapa",copy:"Copiar palavra-passe",copied:"Copiado!",scanGuide:"Digitalize para o guia",house:"A casa",dear:"Olá {n},",yourStay:"A sua estadia"}
 };
+/* labels for the summary, the guest book and the contents page */
+Object.entries({
+ en:["At a glance","Guest book","Contents","Name","Where from","Date","What did you enjoy most?"],
+ sv:["Det viktigaste","Gästbok","Innehåll","Namn","Hemort","Datum","Vad tyckte ni bäst om?"],
+ de:["Auf einen Blick","Gästebuch","Inhalt","Name","Woher","Datum","Was hat Ihnen am besten gefallen?"],
+ es:["De un vistazo","Libro de visitas","Contenido","Nombre","De dónde","Fecha","¿Qué es lo que más os ha gustado?"],
+ fr:["L’essentiel","Livre d’or","Sommaire","Nom","Venus de","Date","Qu’avez-vous préféré ?"],
+ it:["In breve","Libro degli ospiti","Indice","Nome","Da dove","Data","Che cosa vi è piaciuto di più?"],
+ nl:["In het kort","Gastenboek","Inhoud","Naam","Woonplaats","Datum","Wat vonden jullie het leukst?"],
+ da:["Det vigtigste","Gæstebog","Indhold","Navn","Hvorfra","Dato","Hvad kunne I bedst lide?"],
+ nb:["Det viktigste","Gjestebok","Innhold","Navn","Hvor fra","Dato","Hva likte dere best?"],
+ fi:["Tärkeimmät tiedot","Vieraskirja","Sisältö","Nimi","Mistä","Päivämäärä","Mistä piditte eniten?"],
+ pt:["O essencial","Livro de visitas","Índice","Nome","De onde","Data","Do que gostaram mais?"]
+}).forEach(([l,v])=>["glance","gbook","contents","gbName","gbFrom","gbDate","gbNote"].forEach((k,i)=>{L[l][k]=v[i]}));
 const LANG_NAMES={en:"English",sv:"Swedish",de:"German",es:"Spanish",fr:"French",it:"Italian",nl:"Dutch",da:"Danish",nb:"Norwegian",fi:"Finnish",pt:"Portuguese"};
 const CAT_KEYS = ["eat","drink","see","shop","essentials","other"];
 const FREE_THEMES = ["classic"], FREE_LANGS = UI_LANG==="en"?["en"]:["en",UI_LANG];
@@ -4260,7 +4284,7 @@ function prune(o){ // drop empty strings/arrays/objects to keep links short
   if(Array.isArray(o)){const a=o.map(prune).filter(x=>x!==undefined);return a.length?a:undefined}
   if(o&&typeof o==="object"){const r={};Object.keys(o).forEach(k=>{const v=prune(o[k]);if(v!==undefined)r[k]=v});return Object.keys(r).length?r:undefined}
   return o===""||o==null?undefined:o}
-async function encodeGuide(st){const c=clone(st);["cover","coverY","logo","hostPhoto","paper","placeQr","mode","letter","tid","trOf","tr","txt"].forEach(k=>delete c[k]);["howto","pages","places"].forEach(k=>{if(Array.isArray(c[k]))c[k]=c[k].map(x=>{const y=Object.assign({},x);delete y.photo;return y})});const raw=new TextEncoder().encode(JSON.stringify(prune(c)||{}));
+async function encodeGuide(st){const c=clone(st);["cover","coverY","logo","hostPhoto","paper","placeQr","toc","mode","letter","tid","trOf","tr","txt"].forEach(k=>delete c[k]);["howto","pages","places"].forEach(k=>{if(Array.isArray(c[k]))c[k]=c[k].map(x=>{const y=Object.assign({},x);delete y.photo;return y})});const raw=new TextEncoder().encode(JSON.stringify(prune(c)||{}));
   return "d"+b64url(deflateDict(PACK_DICT,raw))}
 /* d = deflate with our dictionary (links made today), z / j = older links, which must keep working */
 async function decodeGuide(s){const kind=s[0],b=unb64url(s.slice(1));const raw=kind==="d"?await inflateDict(PACK_DICT,b):kind==="z"?await pipe(b,new DecompressionStream("deflate-raw")):b;return JSON.parse(new TextDecoder().decode(raw))}
@@ -4398,9 +4422,21 @@ function renderPoster(st,kind){
   if(kind==="checkout"){title=t.checkout;if(co.time)sub=t.by+" "+co.time;const l=(co.steps||[]).filter(Boolean);if(l.length)body=`<ol class="steps">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`}
   if(kind==="sos"){title=t.emergency;const kv=[[t.address,p.address],[t.hospital,em.hospital],[t.yourHost,[p.hostName,p.hostPhone].filter(Boolean).join(", ")]].filter(x=>x[1]);
     if(em.number||em.hospital||em.notes)body=`${em.number?`<div class="sos"><div class="muted">${esc(t.emergencyNo)}</div><div class="emerg">${esc(em.number)}</div></div>`:""}${kv.length?`<div class="box kv">${kv.map(([k,v])=>`<b>${esc(k)}</b><span>${esc(v)}</span>`).join("")}</div>`:""}${rich(em.notes)}`}
-  return `<section class="page poster" id="pg-poster" data-ed="${{rules:"rules",checkout:"checkout.steps",sos:"emergency.number"}[kind]}"><div class="content"><div class="phead">${st.logo?`<img class="logo" src="${esc(st.logo)}" alt="">`:""}<div class="eyebrow">${esc(p.name||U("yourPlace"))}</div><div class="h1">${esc(title)}</div>${sub?`<div class="psub">${esc(sub)}</div>`:""}</div>${body||`<p class="muted" style="text-align:center">${esc(U("posterEmpty"))}</p>`}</div>${footer(t,st,"")}</section>`}
+  if(kind==="summary"){title=t.glance;const w=st.wifi||{},ci=st.checkin||{},q=w.ssid?qrSvg(wifiString(w),"M"):"",l=(st.rules||[]).filter(Boolean).slice(0,6);
+    const kv=[[t.checkin,ci.time&&t.from+" "+ci.time],[t.checkout,co.time&&t.by+" "+co.time],[t.yourHost,[p.hostName,p.hostPhone].filter(Boolean).join(", ")],[t.address,p.address],[t.emergencyNo,em.number],[t.hospital,em.hospital]].filter(x=>x[1]);
+    body=(w.ssid?`<div class="box wifi">${q?`<div class="qr">${q}</div>`:""}<div><div class="muted">${esc(t.network)}</div><div class="big">${esc(w.ssid)}</div>${w.password?`<div class="muted wp">${esc(t.password)}</div><div class="big">${esc(w.password)}</div>`:""}</div></div>`:"")+(kv.length?`<div class="box kv">${kv.map(([k,v])=>`<b>${esc(k)}</b><span>${esc(v)}</span>`).join("")}</div>`:"")+(l.length?`<h3>${esc(t.rules)}</h3><ul class="rules">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")}
+  return `<section class="page poster k-${kind}" id="pg-poster" data-ed="${{rules:"rules",checkout:"checkout.steps",sos:"emergency.number",summary:"wifi.ssid"}[kind]}"><div class="content"><div class="phead">${st.logo?`<img class="logo" src="${esc(st.logo)}" alt="">`:""}<div class="eyebrow">${esc(p.name||U("yourPlace"))}</div><div class="h1">${esc(title)}</div>${sub?`<div class="psub">${esc(sub)}</div>`:""}</div>${body||`<p class="muted" style="text-align:center">${esc(U("posterEmpty"))}</p>`}</div>${footer(t,st,"")}</section>`}
 function fitPoster(){const pg=$("#book .poster"),r=$("#book .ruler");if(!pg||!r)return;pg.classList.toggle("tight",pg.querySelectorAll("li").length>13);for(let s=24;s>=9;s-=.5){pg.style.fontSize=s+"pt";if(pg.offsetHeight<=r.offsetHeight+1)break}}
-const POSTERS=["rules","checkout","sos"];
+const POSTERS=["rules","checkout","sos","summary"];
+/* guest book: a cover in the book's own design and pages with lines to write on */
+function renderGuestBook(st){const t=L[st.lang]||L.en,p=st.property||{},box=document.createElement("div");
+  box.innerHTML=renderBook(Object.assign({},st,{property:{name:t.gbook},hide:PAGE_IDS.concat((st.pages||[]).map(x=>x.id))}),{});
+  const c=box.querySelector(".cover");c.querySelector(".eyebrow").textContent=p.name||U("yourPlace");
+  const f=x=>`<div><b>${esc(x)}</b><i></i></div>`,entry=`<div class="gbe"><div class="gbh">${f(t.gbName)}${f(t.gbFrom)}${f(t.gbDate)}</div><div class="gbq">${esc(t.gbNote)}</div>${"<i></i>".repeat(5)}</div>`;
+  return c.outerHTML+[2,3,4,5].map(n=>`<section class="page gbk" id="pg-gb${n}"><div class="content">${entry.repeat(3)}</div>${footer(t,st,n)}</section>`).join("")}
+/* contents page: the headings are read from the finished pages, so the numbers are always right */
+function addToc(){const c=$("#book .cover");if(!c)return;const t=L[state.lang]||L.en,s=document.createElement("section");s.className="page toc";s.id="pg-toc";s.innerHTML=`<div class="content"><h2>${esc(t.contents)}</h2><ul class="tocl"></ul></div>${footer(t,state,2)}`;c.after(s)}
+function fillToc(){const l=$("#book .tocl");if(!l)return;let h="";document.querySelectorAll("#book .page:not(.toc)").forEach(pg=>{const n=pg.querySelector(".pfoot .pn");pg.querySelectorAll(".content h2").forEach(x=>{h+=`<li><span>${esc(x.textContent)}</span><i></i><b>${esc(n?n.textContent:"")}</b></li>`})});l.innerHTML=h}
 function renderTent(st){
   const t=L[st.lang]||L.en,p=st.property||{},w=st.wifi||{};
   if(!w.ssid)return `<section class="page sign" data-ed="wifi.ssid"><div class="content"><p class="muted">${esc(U("signNeedsWifi"))}</p></div></section>`;
@@ -4453,10 +4489,11 @@ async function render(){
   const book=$("#book");
   const BK=state.mode==="booklet";book.className="book paged t-"+state.theme+(state.paper==="letter"?" letter":"")+(BK?" booklet":"")+(state.size?" sz-"+state.size:"");applyAccent(book,state);
   if(pro){try{const s=await buildShare();lastGuestQr=s.svg}catch(e){lastGuestQr=""}}
-  const body=state.mode==="sign"?renderSign(state,{guestQr:lastGuestQr}):state.mode==="letter"?renderLetter(state):state.mode==="tent"?renderTent(state):POSTERS.includes(state.mode)?renderPoster(state,state.mode):renderBook(state,{guestQr:lastGuestQr});
+  const body=state.mode==="sign"?renderSign(state,{guestQr:lastGuestQr}):state.mode==="letter"?renderLetter(state):state.mode==="tent"?renderTent(state):state.mode==="gbook"?renderGuestBook(state):POSTERS.includes(state.mode)?renderPoster(state,state.mode):renderBook(state,{guestQr:lastGuestQr});
   book.innerHTML=`<div class="ruler" aria-hidden="true"></div>`+body;
+  const flow=state.mode==="book"||BK;if(flow&&state.toc)addToc();
   if(isPv())book.querySelectorAll(".page").forEach(pg=>{const m=document.createElement("div");m.className="pvmark";m.setAttribute("aria-hidden","true");m.textContent=U("pvMark");pg.appendChild(m)});
-  updatePv();setPageRule();fitZoom();fitPoster();if(state.mode==="book"||BK)paginate();markOverflow();if(BK)impose(book);accentUI();
+  updatePv();setPageRule();fitZoom();fitPoster();if(flow){paginate();fillToc()}markOverflow();if(BK)impose(book);accentUI();
 }
 let saveT;
 function save(){let okS=true;try{localStorage.setItem(LS_STATE,JSON.stringify(state))}catch(e){okS=false;toast(U("saveFail"))}$("#savedNote").textContent=okS?U("saved",{t:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}):U("saveFail");renderSecs();renderPropSel();renderMiss();renderSugg()}
@@ -4467,7 +4504,7 @@ function saveShelf(){try{localStorage.setItem(LS_SHELF,JSON.stringify(shelf))}ca
 const propName=st=>(String(st&&st.property&&st.property.name||"").trim()||U("untitled"))+(st&&st.trOf?" · "+lname(st.txt):"");
 /* the ring before each section shows if there is something in it */
 function renderSecs(){document.querySelectorAll("#editor details.sec").forEach(d=>{const own={howtoList:"howto",placesList:"places",pagesList:"pages"};let n=[...d.querySelectorAll("[data-k]")].some(el=>{const v=get(state,el.dataset.k);return Array.isArray(v)?v.length:String(v||"").trim()});
-  Object.keys(own).forEach(id=>{if(d.querySelector("#"+id)&&state[own[id]].length)n=true});if(d.querySelector("#layoutList"))n=!!(state.order.length||state.hide.length);d.classList.toggle("filled",!!n)});
+  Object.keys(own).forEach(id=>{if(d.querySelector("#"+id)&&state[own[id]].length)n=true});if(d.querySelector("#layoutList"))n=!!(state.order.length||state.hide.length||state.toc);d.classList.toggle("filled",!!n)});
   $("#btnExportAll").hidden=!shelf.length}
 /* gentle reminder of the details guests ask about most, while they are still empty */
 const MISS_KEYS=["property.name","checkin.time","checkout.time","wifi.ssid","property.hostPhone","emergency.number"];
@@ -4517,7 +4554,7 @@ window.addEventListener("pagehide",()=>{if(!document.body.classList.contains("gu
 /* ---------- editor binding ---------- */
 function fillInputs(){
   document.querySelectorAll("[data-k]").forEach(el=>{const v=get(state,el.dataset.k);el.value=el.dataset.list?(v||[]).join("\n"):(v||"")});
-  $("#themeSel").value=state.theme;$("#langSel").value=state.lang;$("#paperSel").value=state.paper;$("#modeSel").value=state.mode;$("#sizeSel").value=state.size;$("#placeQr").checked=!!state.placeQr;
+  $("#themeSel").value=state.theme;$("#langSel").value=state.lang;$("#paperSel").value=state.paper;$("#modeSel").value=state.mode;$("#sizeSel").value=state.size;$("#placeQr").checked=!!state.placeQr;$("#tocOn").checked=!!state.toc;
   $("#hostWa").checked=!!state.property.wa;
   renderSugg();renderLists();renderLayout();logoUI();renderSecs();
 }
@@ -4689,6 +4726,7 @@ $("#paperSel").onchange=e=>{state.paper=e.target.value;changed()};
 $("#sizeSel").onchange=e=>{state.size=e.target.value;changed()};
 $("#hostWa").onchange=e=>{state.property.wa=e.target.checked;changed()};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-press]");if(b)$(b.dataset.press).click()});
+$("#tocOn").onchange=e=>{state.toc=e.target.checked;changed()};
 $("#placeQr").onchange=e=>{state.placeQr=e.target.checked;changed()};
 $("#modeSel").onchange=e=>{state.mode=e.target.value;updatePv();changed();if(state.mode==="letter"){const g=$('[data-k="letter.guest"]');const d=g.closest("details");if(d)d.open=true;if(!g.value&&window.innerWidth>900)g.focus()}};
 $("#propSel").onchange=e=>{const v=e.target.value;e.target.value="cur";if(v==="cur")return;
