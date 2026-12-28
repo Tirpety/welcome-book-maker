@@ -81,6 +81,7 @@ main fieldset{border-color:var(--ui-line)!important;border-radius:8px!important}
 main .sg-btns{background:var(--ui-bg)}
 main .card-h{font-family:var(--serif);font-weight:500}
 input[type=checkbox],input[type=radio]{accent-color:var(--ui-accent)}
+@media (max-width:760px){main :is(input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea){font-size:16px!important}main .copy{padding:11px 16px;font-size:14.5px}}
 @media print{header.top,footer.site,.cta,.copy,.related{display:none}}.nmt{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin:26px 0 10px}.nmt label{display:block;font-size:15px}.nmt .wide{grid-column:1/-1}.nmt input,.nmt select{display:block;width:100%;padding:9px 10px;font:inherit;font-size:16px;margin-top:4px;min-height:42px}
 .nm-list{grid-column:1/-1;list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .nm-list button{width:100%;min-height:58px;text-align:left;background:var(--ui-card);border:1px solid var(--ui-line);border-radius:8px;padding:12px 14px;font-family:var(--serif);font-size:20px;line-height:1.2;color:var(--ui-ink);cursor:pointer}.nm-list button:hover{border-color:var(--ui-accent)}.nm-list button[aria-pressed=true]{background:var(--ui-soft);border-color:var(--ui-accent)}

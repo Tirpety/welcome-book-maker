@@ -81,6 +81,7 @@ main fieldset{border-color:var(--ui-line)!important;border-radius:8px!important}
 main .sg-btns{background:var(--ui-bg)}
 main .card-h{font-family:var(--serif);font-weight:500}
 input[type=checkbox],input[type=radio]{accent-color:var(--ui-accent)}
+@media (max-width:760px){main :is(input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea){font-size:16px!important}main .copy{padding:11px 16px;font-size:14.5px}}
 @media print{header.top,footer.site,.cta,.copy,.related{display:none}}.pst{display:grid;width:min(1040px,calc(100vw - 40px));margin-left:50%!important;transform:translateX(-50%);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin:26px 0 34px}
 .ps-list{border-top:1px solid var(--ui-ink);max-height:520px;overflow:auto;margin:0 0 14px}.ps-it{border-bottom:1px solid var(--ui-line);padding:2px 0}.ps-it>label{display:flex;align-items:center;gap:12px;padding:8px 2px;cursor:pointer;font-size:16px;line-height:1.35;color:var(--ui-ink)}.ps-it svg{flex:none;width:28px;height:28px;color:var(--ui-accent)}
 .ps-ed{display:grid;gap:8px;padding:2px 2px 14px 52px}.ps-ed[hidden]{display:none}.ps-ed label,.ps-row label{font-size:14px;color:var(--ui-muted)}.ps-ed input,.ps-row select{display:block;width:100%;padding:8px 10px;font:inherit;font-size:16px;margin-top:3px}

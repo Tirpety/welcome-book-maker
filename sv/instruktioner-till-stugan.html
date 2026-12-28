@@ -81,6 +81,7 @@ main fieldset{border-color:var(--ui-line)!important;border-radius:8px!important}
 main .sg-btns{background:var(--ui-bg)}
 main .card-h{font-family:var(--serif);font-weight:500}
 input[type=checkbox],input[type=radio]{accent-color:var(--ui-accent)}
+@media (max-width:760px){main :is(input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea){font-size:16px!important}main .copy{padding:11px 16px;font-size:14.5px}}
 @media print{header.top,footer.site,.cta,.copy,.related{display:none}}.hwt{display:grid;width:min(1040px,calc(100vw - 40px));margin-left:50%!important;transform:translateX(-50%);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin:26px 0 34px}
 .hw-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}.hw-chips button{font:inherit;font-size:14.5px;line-height:1.2;padding:8px 12px;border:1px solid var(--ui-line);border-radius:6px;background:var(--ui-card);color:var(--ui-ink);cursor:pointer}.hw-chips button:hover{border-color:var(--ui-accent)}
 .hw-ed{border-top:1px solid var(--ui-line);padding:14px 0 16px;display:grid;gap:9px}.hw-ed label,.hw-row label{font-size:14px;color:var(--ui-muted)}.hw-ed input,.hw-ed textarea,.hw-row select{display:block;width:100%;padding:8px 10px;font:inherit;font-size:16px;line-height:1.45;margin-top:3px;color:var(--ui-ink)}.hw-ed button{justify-self:start;background:none;border:0;padding:2px 0;font:inherit;font-size:14px;color:var(--ui-muted);text-decoration:underline;cursor:pointer}.hw-ed button:hover{color:var(--ui-ink)}
