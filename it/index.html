@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qW/S1pNauyfeSRh3t7Ss3nLi5vgoiFPhx7bIg+RHAVY=' 'sha256-SRRm4lqEKisMch5k06ohMq6+2hxJ1GiCbAcVQsSR+0s=' 'sha256-3l7U5887qIPSozZRyhmVXyIRfk3R7HrTT6XIBy+zW58=' 'sha256-MhcduY7aXBOxD/lucPOwAdwbzwQUVIejXeBD1IjJ6xg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.polar.sh; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qW/S1pNauyfeSRh3t7Ss3nLi5vgoiFPhx7bIg+RHAVY=' 'sha256-SRRm4lqEKisMch5k06ohMq6+2hxJ1GiCbAcVQsSR+0s=' 'sha256-Y5ZWSMMiPnP4ipGRCQUC8u8UuYCIuZWeM/WkmrRQfDw=' 'sha256-MhcduY7aXBOxD/lucPOwAdwbzwQUVIejXeBD1IjJ6xg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.polar.sh; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--HEAD-->
 <title>Libro di benvenuto gratis – modello per Airbnb e case vacanza</title>
@@ -527,11 +527,11 @@ body.guest .t-lagoon .cover .orn{width:36px;height:36px;margin-bottom:16px}
   .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--ui-panel);border-top:1px solid var(--ui-line);box-shadow:0 -4px 16px rgba(0,0,0,.06);transition:transform .2s}
   .mbar .btn{flex:1;text-align:center;padding:10px 12px}
   .mbar.hide{transform:translateY(110%)}
-  .toast{bottom:84px}
+  .toast{bottom:auto;top:12px;transform:translateX(-50%) translateY(-20px)}
   .layout{padding-bottom:64px}
   body.guest .mbar{display:none}
 }
-@media (max-width:600px){.topbar{position:static;flex-wrap:wrap;row-gap:8px;padding:8px 12px}.editor{top:0}.topbar .spacer{flex-basis:100%;height:0}.toolbar label{display:none}.row2{grid-template-columns:1fr}}
+@media (max-width:600px){.topbar{position:static;flex-wrap:wrap;row-gap:8px;padding:8px 12px}.editor{top:0}.topbar .spacer{flex-basis:100%;height:0}.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-items:end}.toolbar .tg{display:flex;flex-direction:column;align-items:stretch;min-width:0}.toolbar .tg label{margin:0 0 3px}.toolbar .tg select{width:100%}.toolbar>div{display:none}.toolbar #btnUpgrade{justify-self:end}.row2{grid-template-columns:1fr}}
 /* ===== Site design (Dec 2026): paper tones, Newsreader headings, quieter controls ===== */
 @font-face{font-family:"Newsreader";src:url(../fonts/newsreader.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-italic.woff2) format("woff2");font-weight:300 800;font-style:italic;font-display:swap}
 :root{--ui-bg:#f2f0ea;--ui-panel:#fbfaf7;--ui-card:#fff;--ui-field:#fff;--ui-soft:#eef2ee;--ui-soft-line:#d6e2da;--ui-ink:#1a1d1b;--ui-text:#353a36;--ui-muted:#686c66;--ui-line:#e3dfd5;--ui-hover:#c9c4b7;--radius:8px;--serif:"Newsreader",Georgia,"Times New Roman",serif}
@@ -719,6 +719,9 @@ input[type=file]::file-selector-button:hover{border-color:var(--ui-hover)}
       <label class="check"><input type="checkbox" id="hostWa"><span>Questo numero è su WhatsApp (aggiunge un pulsante alla guida per smartphone)</span></label>
       <label class="field"><span>Email dell’host (facoltativa)</span><input data-k="property.hostEmail" type="email"></label>
       <div class="field pf" id="pfHost"><span>Una tua foto (facoltativa, stampata accanto ai tuoi contatti)</span><div class="inline-actions"><img class="pf-th" alt="" hidden><label class="btn small"><span class="pf-lbl"></span><input type="file" class="vh" id="hostPhotoInput" accept="image/*"></label><button class="btn small pf-rm" type="button">Rimuovi foto</button></div></div>
+    </div></details>
+
+    <details class="sec" id="secCover"><summary>Copertina</summary><div class="sec-body">
       <div class="field pf" id="pfCover"><span>Foto di copertina (resta sul tuo dispositivo)</span><div class="inline-actions"><img class="pf-th" alt="" hidden><label class="btn small"><span class="pf-lbl"></span><input type="file" class="vh" id="coverInput" accept="image/*"></label><button class="btn small pf-rm" id="coverRemove" type="button">Rimuovi foto</button></div><label class="pos" id="coverPosRow" hidden>Sposta la foto in alto o in basso<input type="range" id="coverPos" min="0" max="100"></label></div>
       <div class="field" id="artRow" role="group" aria-label="Disegno in copertina"><span>Disegno in copertina</span><div class="arts"><button type="button" class="art" data-art="" title="Casa" aria-label="Casa"></button><button type="button" class="art" data-art="city" title="Città" aria-label="Città"></button><button type="button" class="art" data-art="sea" title="Mare" aria-label="Mare"></button><button type="button" class="art" data-art="mountain" title="Montagna" aria-label="Montagna"></button><button type="button" class="art" data-art="forest" title="Bosco" aria-label="Bosco"></button><button type="button" class="art" data-art="villa" title="Villa con piscina" aria-label="Villa con piscina"></button><button type="button" class="art" data-art="camper" title="Camper" aria-label="Camper"></button><button type="button" class="art" data-art="boat" title="Casa galleggiante" aria-label="Casa galleggiante"></button></div></div>
       <div class="field pf" id="pfLogo"><span>Il tuo logo ★ (facoltativo, stampato in copertina)</span><div class="inline-actions"><img class="pf-th" alt="" hidden><label class="btn small"><span class="pf-lbl"></span><input type="file" class="vh" id="logoInput" accept="image/*"></label><button class="btn small pf-rm" id="logoRemove" type="button">Rimuovi logo</button></div></div>
@@ -822,7 +825,7 @@ input[type=file]::file-selector-button:hover{border-color:var(--ui-hover)}
     <div class="backup">
       <p class="saved" id="savedNote" role="status"></p>
       <p>Il libro è salvato solo in questo browser. Ogni tanto salva un file come copia di sicurezza, o per spostarlo su un altro computer.</p>
-      <div class="inline-actions"><button class="btn small" type="button" data-press="#btnExport">Salva</button><button class="btn small" type="button" id="btnExportAll" hidden>Salva tutti i libri</button><button class="btn small" type="button" data-press="#btnImport">Open file</button><button class="btn small" type="button" data-press="#btnExample">Load example</button></div>
+      <div class="inline-actions"><button class="btn small" type="button" data-press="#btnExport">Salva</button><button class="btn small" type="button" id="btnExportAll" hidden>Salva tutti i libri</button><button class="btn small" type="button" data-press="#btnImport">Apri</button><button class="btn small" type="button" data-press="#btnExample">Carica esempio</button></div>
       <p style="margin-top:14px">Ti serve il testo anche su Airbnb o Booking? Copia tutto il libro come testo semplice e incollalo nel manuale della casa. Contiene la password del Wi‑Fi e il codice delle chiavi, quindi incollalo solo dove lo vedono gli ospiti con prenotazione.</p>
       <div class="inline-actions"><button class="btn small" type="button" id="btnText">Copia tutto il testo</button></div>
       <textarea id="textOut" rows="8" readonly hidden aria-label="Copia tutto il testo"></textarea>
@@ -863,7 +866,7 @@ input[type=file]::file-selector-button:hover{border-color:var(--ui-hover)}
       <span class="tg"><label for="sizeSel">Dimensione testo</label>
       <select id="sizeSel"><option value="s">Piccola</option><option value="">Normale</option><option value="l">Grande</option></select></span>
       <span class="tg"><label for="modeSel">Stampa</label>
-      <select id="modeSel"><option value="book">Libro di benvenuto</option><option value="sign">Cartello Wi‑Fi (1 pagina)</option><option value="tent">Cartoncino da tavolo Wi‑Fi (piegare a metà)</option><option value="rules">Cartello con le regole (1 pagina)</option><option value="checkout">Lista per il check-out (1 pagina)</option><option value="sos">Scheda emergenze (1 pagina)</option><option value="summary">Riepilogo per il frigorifero (1 pagina)</option><option value="gbook">Libro degli ospiti da compilare (5 pagine)</option><option value="booklet">Libretto piegato ★</option><option value="letter">Lettera di benvenuto (1 pagina)</option></select></span>
+      <select id="modeSel"><optgroup label="Libro"><option value="book">Libro di benvenuto</option><option value="booklet">Libretto piegato ★</option><option value="letter">Lettera di benvenuto (1 pagina)</option><option value="gbook">Libro degli ospiti da compilare (5 pagine)</option></optgroup><optgroup label="Cartelli e biglietti"><option value="summary">Riepilogo per il frigorifero (1 pagina)</option><option value="rules">Cartello con le regole (1 pagina)</option><option value="checkout">Lista per il check-out (1 pagina)</option><option value="sos">Scheda emergenze (1 pagina)</option><option value="sign">Cartello Wi‑Fi (1 pagina)</option><option value="tent">Cartoncino da tavolo Wi‑Fi (piegare a metà)</option></optgroup></select></span>
       <span style="font-size:12px;color:var(--ui-muted)" id="starNote">★ = Pro</span>
       <div style="flex:1"></div>
       <button class="btn small" id="btnUpgrade">Sblocca Pro</button>
@@ -4540,7 +4543,7 @@ function saveShelf(){try{localStorage.setItem(LS_SHELF,JSON.stringify(shelf))}ca
 const propName=st=>(String(st&&st.property&&st.property.name||"").trim()||U("untitled"))+(st&&st.trOf?" · "+lname(st.txt):"");
 /* the ring before each section shows if there is something in it */
 function renderSecs(){document.querySelectorAll("#editor details.sec").forEach(d=>{const own={howtoList:"howto",placesList:"places",pagesList:"pages"};let n=[...d.querySelectorAll("[data-k]")].some(el=>{const v=get(state,el.dataset.k);return Array.isArray(v)?v.length:String(v||"").trim()});
-  Object.keys(own).forEach(id=>{if(d.querySelector("#"+id)&&state[own[id]].length)n=true});if(d.querySelector("#layoutList"))n=!!(state.order.length||state.hide.length||state.toc);d.classList.toggle("filled",!!n)});
+  Object.keys(own).forEach(id=>{if(d.querySelector("#"+id)&&state[own[id]].length)n=true});if(d.id==="secCover")n=!!(state.cover||state.logo||state.art);if(d.querySelector("#layoutList"))n=!!(state.order.length||state.hide.length||state.toc);d.classList.toggle("filled",!!n)});
   $("#btnExportAll").hidden=!shelf.length}
 /* gentle reminder of the details guests ask about most, while they are still empty */
 const MISS_KEYS=["property.name","checkin.time","checkout.time","wifi.ssid","property.hostPhone","emergency.number"];
