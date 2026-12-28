@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qW/S1pNauyfeSRh3t7Ss3nLi5vgoiFPhx7bIg+RHAVY=' 'sha256-SRRm4lqEKisMch5k06ohMq6+2hxJ1GiCbAcVQsSR+0s=' 'sha256-sQJJL0qb9qiNRgfPDmWwCcDAMDS11kQmieD3CxfXjo0=' 'sha256-MhcduY7aXBOxD/lucPOwAdwbzwQUVIejXeBD1IjJ6xg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.polar.sh; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qW/S1pNauyfeSRh3t7Ss3nLi5vgoiFPhx7bIg+RHAVY=' 'sha256-SRRm4lqEKisMch5k06ohMq6+2hxJ1GiCbAcVQsSR+0s=' 'sha256-24KRKGP7XBMLHD66Vz9KJfJUoYxYj/b3d3JDh5+vPeo=' 'sha256-MhcduY7aXBOxD/lucPOwAdwbzwQUVIejXeBD1IjJ6xg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.polar.sh; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--HEAD-->
 <title>Gästemappe Vorlage – Ferienwohnung &amp; Ferienhaus kostenlos</title>
@@ -290,6 +290,7 @@ ul.dots{margin:0 0 .7em;padding-left:1.2em}ul.dots li{margin:.2em 0;break-inside
 .paged.book .toc h2{counter-increment:none}.t-nordic .toc h2::before,.t-alpine .toc h2::before{content:none!important}
 .t-terracotta .cover .eyebrow,.t-lagoon .cover .eyebrow{color:color-mix(in srgb,var(--accent) 78%,var(--ink))}
 .paged.t-lagoon .cover .pfoot>span:first-child{display:none}
+.kv>span,.wifi .big,.lbox .kv span{overflow-wrap:anywhere;min-width:0}
 .paged.sz-l .page:not(.cover):not(.poster):not(.sign):not(.tent){font-size:13.8pt}
 .paged.sz-s .page:not(.cover):not(.poster):not(.sign):not(.tent){font-size:10.6pt}
 body.guest .sz-l .page{font-size:18px}
@@ -321,7 +322,7 @@ body.guest .sz-l .page{font-size:18px}
 .letterpg .dear{font-family:var(--head);font-size:1.35em;margin:0 0 .6em}
 .letterpg .lbox{display:flex;gap:8mm;align-items:center;margin:9mm 0}
 .letterpg .lbox .qr svg{width:34mm;height:34mm;display:block;background:#fff;border-radius:6px;padding:4px}
-.letterpg .lbox .kv{flex:1;margin:0}
+.letterpg .lbox .kv{flex:1;margin:0;min-width:0}
 
 /* paged preview = exact print layout, scaled with zoom */
 .book.paged{width:max-content}
@@ -404,6 +405,7 @@ body.guest .t-nordic .cover .photo{margin:16px 16px 0}
 .paged.t-coastal .page::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10mm;pointer-events:none;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><path d='M0 8C25 0 50 16 75 8S125 0 150 8 175 16 200 8V20H0Z' fill='%231f7fb3' fill-opacity='.15'/><path d='M0 13C25 6 50 20 75 13S125 6 150 13 175 20 200 13V20H0Z' fill='%231f7fb3' fill-opacity='.35'/></svg>") 0 100%/100% 100% no-repeat}
 /* Terracotta: warm Mediterranean, arched cover window, sunburst, numbered house rules */
 .paged.t-terracotta .page{border-top:5mm solid var(--accent)}
+.paged.t-terracotta .page.tent{border-top:0}
 body.guest .t-terracotta .cover{border-top:6px solid var(--accent)}
 .paged.t-terracotta .cover .photo{width:118mm;height:140mm;margin:16mm auto 0;border-radius:59mm 59mm 0 0}
 body.guest .t-terracotta .cover .photo{width:72%;height:230px;margin:24px auto 0;border-radius:999px 999px 0 0}
@@ -4460,6 +4462,8 @@ function renderPoster(st,kind){
     const kv=[[t.checkin,ci.time&&t.from+" "+ci.time],[t.checkout,co.time&&t.by+" "+co.time],[t.yourHost,[p.hostName,p.hostPhone].filter(Boolean).join(", ")],[t.address,p.address],[t.emergencyNo,em.number],[t.hospital,em.hospital]].filter(x=>x[1]);
     body=(w.ssid?`<div class="box wifi">${q?`<div class="qr">${q}</div>`:""}<div><div class="muted">${esc(t.network)}</div><div class="big">${esc(w.ssid)}</div>${w.password?`<div class="muted wp">${esc(t.password)}</div><div class="big">${esc(w.password)}</div>`:""}</div></div>`:"")+(kv.length?`<div class="box kv">${kv.map(([k,v])=>`<b>${esc(k)}</b><span>${esc(v)}</span>`).join("")}</div>`:"")+(l.length?`<h3>${esc(t.rules)}</h3><ul class="rules">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"")}
   return `<section class="page poster k-${kind}" id="pg-poster" data-ed="${{rules:"rules",checkout:"checkout.steps",sos:"emergency.number",summary:"wifi.ssid"}[kind]}"><div class="content"><div class="phead">${st.logo?`<img class="logo" src="${esc(st.logo)}" alt="">`:""}<div class="eyebrow">${esc(p.name||U("yourPlace"))}</div><div class="h1">${esc(title)}</div>${sub?`<div class="psub">${esc(sub)}</div>`:""}</div>${body||`<p class="muted" style="text-align:center">${esc(U("posterEmpty"))}</p>`}</div>${footer(t,st,"")}</section>`}
+/* very long names: smaller letters rather than a cover that runs on to a second sheet */
+function fitCover(){const c=$("#book .page.cover"),r=$("#book .ruler"),i=c&&c.querySelector(".inner");if(!i||!r)return;for(let s=.95;s>=.55&&c.offsetHeight>r.offsetHeight+1;s-=.05)i.style.zoom=s.toFixed(2)}
 function fitPoster(){const pg=$("#book .poster"),r=$("#book .ruler");if(!pg||!r)return;pg.classList.toggle("tight",pg.querySelectorAll("li").length>13);for(let s=24;s>=9;s-=.5){pg.style.fontSize=s+"pt";if(pg.offsetHeight<=r.offsetHeight+1)break}}
 const POSTERS=["rules","checkout","sos","summary"];
 /* guest book: a cover in the book's own design and pages with lines to write on */
@@ -4504,6 +4508,13 @@ function fitZoom(){const book=$("#book");if(!book.classList.contains("paged"))re
 function markOverflow(){const r=$("#book .ruler");if(!r)return;const H=r.offsetHeight;document.querySelectorAll("#book .page").forEach(pg=>{const over=pg.offsetHeight>H+2;pg.classList.toggle("overflow",over);if(over)pg.dataset.warn=U("overflow")})}
 /* a section that is too long for one page continues on the next, with its own footer and page number */
 const ruleNo=l=>+(l.style.counterReset.match(/^r (\d+)/)||[0,0])[1];
+/* one text that is longer than a page: move its last words to the next page until the rest fits */
+function splitBlock(pg,H,el,dst){const c=el.cloneNode(false);dst.prepend(c);let ok=false;
+  while(pg.offsetHeight>H){const n=el.lastChild;if(!n)break;
+    if(n.nodeType===3){let i=n.data.length;for(let k=0;k<8&&i>0;k++)i=n.data.lastIndexOf(" ",i-1);if(i>0){c.prepend(n.data.slice(i+1));n.data=n.data.slice(0,i+1)}else{if(el.childNodes.length===1)break;c.prepend(n)}ok=true;continue}
+    if(el.tagName==="DIV"&&[...el.children].every(x=>x===n||/^(H3|IMG)$/.test(x.tagName))){if(n.tagName==="P"&&splitBlock(pg,H,n,c))ok=true;break}
+    c.prepend(n);ok=true}
+  if(ok)c.normalize();else c.remove();return ok}
 function paginate(){const r=$("#book .ruler");if(!r)return;const H=r.offsetHeight+1,heading=x=>x&&/^H[23]$/.test(x.tagName);
   for(let pg of [...document.querySelectorAll("#book .page:not(.cover)")]){
     for(let guard=0;pg.offsetHeight>H&&guard<30;guard++){
@@ -4511,7 +4522,7 @@ function paginate(){const r=$("#book .ruler");if(!r)return;const H=r.offsetHeigh
       while(pg.offsetHeight>H){const last=src.lastElementChild;if(!last)break;
         if(/^(UL|OL)$/.test(last.tagName)&&last.children.length>1){let l=dst.firstElementChild;if(!l||l._from!==last){l=last.cloneNode(false);l._from=last;dst.prepend(l)}l.prepend(last.lastElementChild);l.style.counterReset="r "+(ruleNo(last)+last.children.length);moved=l;continue}
         const l=dst.firstElementChild;if(l&&l._from===last){if(src.children.length===1)break;l.prepend(last.firstElementChild);l.style.counterReset=ruleNo(last)?"r "+ruleNo(last):"";last.remove()}
-        else{if(src.children.length===1||src.children.length===2&&heading(src.firstElementChild))break;dst.prepend(last)}
+        else{if(src.children.length===1||src.children.length===2&&heading(src.firstElementChild)){if((last.tagName==="P"||last.classList.contains("howto"))&&splitBlock(pg,H,last,dst)){moved=dst.firstElementChild;continue}break}dst.prepend(last)}
         while(heading(src.lastElementChild)&&src.children.length>1)dst.prepend(src.lastElementChild);moved=dst.firstElementChild}
       if(!moved){next.remove();break}
       const f=dst.firstElementChild;f.classList.remove("next");if(!f.dataset.ed){for(let h=src.lastElementChild;h;h=h.previousElementSibling)if(h.dataset.ed){next.dataset.ed=h.dataset.ed;break}if(!next.dataset.ed&&pg.dataset.ed)next.dataset.ed=pg.dataset.ed}
@@ -4532,15 +4543,20 @@ function impose(book){
 }
 
 let lastGuestQr="";
-async function render(){
+/* a newer call takes over from one that is still waiting for pictures */
+let rSeq=0,rNow;function render(){return rNow=renderNow(++rSeq)}
+async function renderNow(seq){
   const book=$("#book");
-  const BK=state.mode==="booklet";book.className="book paged t-"+state.theme+(state.paper==="letter"?" letter":"")+(BK?" booklet":"")+(state.size?" sz-"+state.size:"");applyAccent(book,state);
-  if(pro){try{const s=await buildShare();lastGuestQr=s.svg}catch(e){lastGuestQr=""}}
+  if(pro){try{const s=await buildShare();lastGuestQr=s.svg}catch(e){lastGuestQr=""}if(seq!==rSeq)return rNow}
   const body=state.mode==="sign"?renderSign(state,{guestQr:lastGuestQr}):state.mode==="letter"?renderLetter(state):state.mode==="tent"?renderTent(state):state.mode==="gbook"?renderGuestBook(state):POSTERS.includes(state.mode)?renderPoster(state,state.mode):renderBook(state,{guestQr:lastGuestQr});
-  book.innerHTML=`<div class="ruler" aria-hidden="true"></div>`+body;
+  /* the pages are measured below, so the pictures must have their size first */
+  const box=document.createElement("div");box.innerHTML=`<div class="ruler" aria-hidden="true"></div>`+body;const imgs=[...box.querySelectorAll("img")];
+  if(imgs.length){await Promise.race([Promise.all(imgs.map(i=>i.decode().catch(()=>{}))),new Promise(ok=>setTimeout(ok,2500))]);if(seq!==rSeq)return rNow}
+  const BK=state.mode==="booklet";book.className="book paged t-"+state.theme+(state.paper==="letter"?" letter":"")+(BK?" booklet":"")+(state.size?" sz-"+state.size:"");applyAccent(book,state);
+  book.replaceChildren(...box.childNodes);
   const flow=state.mode==="book"||BK;if(flow&&state.toc)addToc();
   if(isPv())book.querySelectorAll(".page").forEach(pg=>{const m=document.createElement("div");m.className="pvmark";m.setAttribute("aria-hidden","true");m.textContent=U("pvMark");pg.appendChild(m)});
-  updatePv();setPageRule();fitZoom();fitPoster();if(flow){paginate();fillToc()}markOverflow();if(BK)impose(book);accentUI();artUI();
+  updatePv();setPageRule();fitZoom();fitPoster();fitCover();if(flow||state.mode==="letter")paginate();if(flow)fillToc();markOverflow();if(BK)impose(book);accentUI();artUI();
 }
 let saveT;
 function save(){let okS=true;try{localStorage.setItem(LS_STATE,JSON.stringify(state))}catch(e){okS=false;toast(U("saveFail"))}$("#savedNote").textContent=okS?U("saved",{t:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}):U("saveFail");renderSecs();renderPropSel();renderMiss();renderSugg()}
