@@ -81,6 +81,7 @@ main fieldset{border-color:var(--ui-line)!important;border-radius:8px!important}
 main .sg-btns{background:var(--ui-bg)}
 main .card-h{font-family:var(--serif);font-weight:500}
 input[type=checkbox],input[type=radio]{accent-color:var(--ui-accent)}
+@media (max-width:760px){main :is(input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea){font-size:16px!important}main .copy{padding:11px 16px;font-size:14.5px}}
 @media print{header.top,footer.site,.cta,.copy,.related{display:none}}.gb{display:grid;width:min(1040px,calc(100vw - 40px));margin-left:50%!important;transform:translateX(-50%);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin:26px 0 34px}
 .gb-form label{display:block;font-size:14px;color:var(--ui-muted);margin-bottom:12px}.gb-form input:not([type=checkbox]),.gb-form textarea,.gb-form select{display:block;width:100%;padding:9px 10px;font:inherit;font-size:16px;margin-top:3px}
 .gb-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end}.gb-form .gb-ck{display:flex;gap:8px;align-items:center;font-size:15px}

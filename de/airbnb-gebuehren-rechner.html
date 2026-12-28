@@ -81,6 +81,7 @@ main fieldset{border-color:var(--ui-line)!important;border-radius:8px!important}
 main .sg-btns{background:var(--ui-bg)}
 main .card-h{font-family:var(--serif);font-weight:500}
 input[type=checkbox],input[type=radio]{accent-color:var(--ui-accent)}
+@media (max-width:760px){main :is(input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea){font-size:16px!important}main .copy{padding:11px 16px;font-size:14.5px}}
 @media print{header.top,footer.site,.cta,.copy,.related{display:none}}.calc{display:grid;width:min(1000px,calc(100vw - 40px));margin-left:50%!important;transform:translateX(-50%);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin:26px 0 34px}
 .calc-in{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.calc-in label{display:flex;flex-direction:column;font-size:15px;line-height:1.35;color:var(--ui-text)}.calc-in .wide{grid-column:1/-1}
 .calc-in small{color:var(--ui-muted);font-size:13px;line-height:1.4;margin-top:4px}

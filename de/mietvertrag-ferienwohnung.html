@@ -81,6 +81,7 @@ main fieldset{border-color:var(--ui-line)!important;border-radius:8px!important}
 main .sg-btns{background:var(--ui-bg)}
 main .card-h{font-family:var(--serif);font-weight:500}
 input[type=checkbox],input[type=radio]{accent-color:var(--ui-accent)}
+@media (max-width:760px){main :is(input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea){font-size:16px!important}main .copy{padding:11px 16px;font-size:14.5px}}
 @media print{header.top,footer.site,.cta,.copy,.related{display:none}}.agr{display:grid;width:min(1080px,calc(100vw - 40px));margin-left:50%!important;transform:translateX(-50%);grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:30px;align-items:start;margin:26px 0 34px}
 .ag-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px;margin:0 0 20px}.ag-f h3,.ag-f .wide{grid-column:1/-1}.ag-f h3,.ag-c h3{margin:0 0 2px;font-size:16px}.ag-f label{font-size:14.5px;line-height:1.35;display:flex;flex-direction:column;justify-content:flex-end}.ag-f input,.ag-f textarea,.ag-f select{display:block;width:100%;padding:8px 10px;font:inherit;font-size:16px;margin-top:4px;min-height:40px}
 .ag-c{border-top:1px solid var(--ui-line);padding-top:16px;margin-bottom:18px}.ag-c label{display:flex;gap:9px;align-items:flex-start;padding:5px 0;font-size:15.5px;line-height:1.4;cursor:pointer}.ag-c input{margin-top:4px;flex:none}
